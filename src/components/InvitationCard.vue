@@ -1,0 +1,68 @@
+<script setup>
+import { couple, location, wedding } from '../data/wedding'
+
+const invitation = wedding.invitation
+</script>
+
+<template>
+  <section id="invitation" class="section invitation-section">
+    <div class="invitation-pattern" aria-hidden="true"></div>
+    <div class="container position-relative">
+      <div class="invitation-card" v-reveal>
+        <span class="invitation-corner invitation-corner--tl" aria-hidden="true"></span>
+        <span class="invitation-corner invitation-corner--tr" aria-hidden="true"></span>
+        <span class="invitation-corner invitation-corner--bl" aria-hidden="true"></span>
+        <span class="invitation-corner invitation-corner--br" aria-hidden="true"></span>
+
+        <p class="invitation-eyebrow">Together With Our Families</p>
+        <h2 class="invitation-title khmer-display">{{ invitation.headingKh }}</h2>
+
+        <p class="invitation-text khmer">{{ invitation.introKh }}</p>
+
+        <div class="invitation-names">
+          <div>
+            <p class="invitation-name khmer">{{ couple.groom.kh }}</p>
+            <p class="invitation-name-en">{{ couple.groom.en }}</p>
+          </div>
+          <span class="invitation-heart" aria-hidden="true"><i class="bi bi-heart-fill"></i></span>
+          <div>
+            <p class="invitation-name khmer">{{ couple.bride.kh }}</p>
+            <p class="invitation-name-en">{{ couple.bride.en }}</p>
+          </div>
+        </div>
+
+        <div class="parents-grid">
+          <div class="parent-block">
+            <p class="parent-role khmer">{{ invitation.parents.groom.role }}</p>
+            <p class="parent-names khmer">{{ invitation.parents.groom.names }}</p>
+          </div>
+          <div class="parent-block">
+            <p class="parent-role khmer">{{ invitation.parents.bride.role }}</p>
+            <p class="parent-names khmer">{{ invitation.parents.bride.names }}</p>
+          </div>
+        </div>
+
+        <p class="invitation-closing khmer">{{ invitation.closingKh }}</p>
+
+        <div class="invitation-meta">
+          <div class="invitation-meta-item">
+            <i class="bi bi-calendar-heart"></i>
+            <span class="khmer">{{ location.dateKh }}</span>
+          </div>
+          <div class="invitation-meta-item">
+            <i class="bi bi-clock"></i>
+            <span class="khmer">{{ location.timeKh }}</span>
+          </div>
+          <div class="invitation-meta-item">
+            <i class="bi bi-geo-alt"></i>
+            <span class="khmer">{{ location.nameKh }}</span>
+          </div>
+        </div>
+
+        <a class="btn btn-outline-gold invitation-cta" href="#rsvp">
+          Kindly RSVP <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+</template>
