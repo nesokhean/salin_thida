@@ -1,14 +1,14 @@
 <script setup>
-import { couple, location, wedding } from '../data/wedding'
+import { wedding } from '../data/wedding'
 
-const invitation = wedding.invitation
+const { couple, location, invitation } = wedding
 </script>
 
 <template>
   <section id="invitation" class="section invitation-section">
     <div class="invitation-pattern" aria-hidden="true"></div>
     <div class="container position-relative">
-      <div class="invitation-card" v-reveal>
+      <div class="invitation-card" v-reveal:zoom-in>
         <span class="invitation-corner invitation-corner--tl" aria-hidden="true"></span>
         <span class="invitation-corner invitation-corner--tr" aria-hidden="true"></span>
         <span class="invitation-corner invitation-corner--bl" aria-hidden="true"></span>
@@ -21,13 +21,13 @@ const invitation = wedding.invitation
 
         <div class="invitation-names">
           <div>
-            <p class="invitation-name khmer">{{ couple.groom.kh }}</p>
-            <p class="invitation-name-en">{{ couple.groom.en }}</p>
+            <p class="invitation-name khmer">{{ couple.groom.khmer }}</p>
+            <p class="invitation-name-en">{{ couple.groom.english }}</p>
           </div>
           <span class="invitation-heart" aria-hidden="true"><i class="bi bi-heart-fill"></i></span>
           <div>
-            <p class="invitation-name khmer">{{ couple.bride.kh }}</p>
-            <p class="invitation-name-en">{{ couple.bride.en }}</p>
+            <p class="invitation-name khmer">{{ couple.bride.khmer }}</p>
+            <p class="invitation-name-en">{{ couple.bride.english }}</p>
           </div>
         </div>
 
@@ -55,7 +55,7 @@ const invitation = wedding.invitation
           </div>
           <div class="invitation-meta-item">
             <i class="bi bi-geo-alt"></i>
-            <span class="khmer">{{ location.nameKh }}</span>
+            <span class="khmer">{{ location.khmer }}</span>
           </div>
         </div>
 

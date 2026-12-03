@@ -1,8 +1,9 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import SectionHeading from './SectionHeading.vue'
-import { location, wedding } from '../data/wedding'
+import { wedding } from '../data/wedding'
 
+const { hero, location } = wedding
 const guestOptions = [1, 2, 3, 4, 5, 6, 7, 8]
 
 const form = reactive({
@@ -58,7 +59,7 @@ const resetForm = () => {
       />
 
       <div class="rsvp-grid">
-        <div class="rsvp-intro" v-reveal>
+        <div class="rsvp-intro" v-reveal:slide-right>
           <span class="rsvp-seal"><i class="bi bi-envelope-heart"></i></span>
           <h3>Will you celebrate with us?</h3>
           <p class="khmer">
@@ -67,23 +68,23 @@ const resetForm = () => {
           <div class="rsvp-detail">
             <i class="bi bi-calendar-heart"></i>
             <div>
-              <strong>{{ wedding.hero.dateEn }}</strong>
-              <span class="khmer">{{ wedding.hero.dateKh }}</span>
-              <span class="khmer">{{ location.nameKh }}</span>
+              <strong>{{ hero.dateEn }}</strong>
+              <span class="khmer">{{ hero.dateKh }}</span>
+              <span class="khmer">{{ location.khmer }}</span>
             </div>
           </div>
           <p class="rsvp-note">
             <i class="bi bi-info-circle"></i>
-            This is a demo invitation — your response stays in this browser only.
+            Your response stays in this browser only.
           </p>
         </div>
 
-        <div class="rsvp-form-card" v-reveal="{ delay: 120 }">
+        <div class="rsvp-form-card" v-reveal:slide-left="{ delay: 120 }">
           <Transition name="fade" mode="out-in">
             <form v-if="!submitted" key="form" novalidate @submit.prevent="handleSubmit">
               <div class="row g-3">
                 <div class="col-12">
-                  <label class="form-label" for="rsvp-name">Full Name <span class="label-kh khmer">ឈ្មោះពេញ</span></label>
+                  <label class="form-label" for="rsvp-name"><span class="label-kh khmer">ឈ្មោះ</span> Full Name</label>
                   <input
                     id="rsvp-name"
                     v-model="form.fullName"
@@ -97,7 +98,7 @@ const resetForm = () => {
                 </div>
 
                 <div class="col-12 col-sm-6">
-                  <label class="form-label" for="rsvp-phone">Phone Number <span class="label-kh khmer">លេខទូរស័ព្ទ</span></label>
+                  <label class="form-label" for="rsvp-phone"><span class="label-kh khmer">លេខទូរស័ព្ទ</span> Phone Number</label>
                   <input
                     id="rsvp-phone"
                     v-model="form.phone"
@@ -111,7 +112,7 @@ const resetForm = () => {
                 </div>
 
                 <div class="col-12 col-sm-6">
-                  <label class="form-label" for="rsvp-guests">Number of Guests <span class="label-kh khmer">ចំនួនភ្ញៀវ</span></label>
+                  <label class="form-label" for="rsvp-guests"><span class="label-kh khmer">ចំនួនភ្ញៀវ</span> Number of Guests</label>
                   <select id="rsvp-guests" v-model="form.guests" class="form-select">
                     <option v-for="count in guestOptions" :key="count" :value="String(count)">
                       {{ count }} {{ count === 1 ? 'guest' : 'guests' }}
@@ -125,7 +126,7 @@ const resetForm = () => {
                     <div class="rsvp-option">
                       <input id="attendance-yes" v-model="form.attendance" type="radio" value="yes" />
                       <label for="attendance-yes" class="khmer">
-                        <i class="bi bi-check-circle"></i> ខ្ញុំនឹងចូលរួម
+                        <i class="bi bi-check-circle"></i> ខ្ញុំនឹងចូលរួម ❤️
                       </label>
                     </div>
                     <div class="rsvp-option">
@@ -140,7 +141,7 @@ const resetForm = () => {
 
                 <div class="col-12">
                   <button class="btn btn-gold w-100 rsvp-submit" type="submit">
-                    Confirm Attendance <i class="bi bi-send"></i>
+                    CONFIRM ATTENDANCE <i class="bi bi-send"></i>
                   </button>
                 </div>
               </div>
@@ -151,21 +152,22 @@ const resetForm = () => {
               <h3>
                 {{
                   submittedData.attendance === 'yes'
-                    ? 'Thank you for confirming your attendance ❤️'
-                    : 'Thank you for letting us know ❤️'
+                    ? 'អរគុណសម្រាប់ការបញ្ជាក់ការចូលរួម ❤️'
+                    : 'អរគុណសម្រាប់ការឆ្លើយតប ❤️'
                 }}
               </h3>
-              <p v-if="submittedData.attendance === 'yes'" class="success-text">
-                We are so happy that you will be celebrating with us, {{ submittedData.fullName }}.
-              </p>
-              <p v-else class="success-text">
-                We will miss you, {{ submittedData.fullName }}. Thank you for your kind reply.
-              </p>
-              <p class="khmer success-text-kh">
+              <p class="success-text">
                 {{
                   submittedData.attendance === 'yes'
-                    ? 'អរគុណសម្រាប់ការបញ្ជាក់ការចូលរួម។ យើងទន្ទឹងរង់ចាំជួបលោកអ្នក!'
-                    : 'អរគុណសម្រាប់ការឆ្លើយតប។ យើងខ្ញុំរីករាយនឹងទទួលបានការរំលឹកពីលោកអ្នក។'
+                    ? 'Thank you for celebrating with us.'
+                    : 'Thank you for letting us know.'
+                }}
+              </p>
+              <p class="success-text-kh">
+                {{
+                  submittedData.attendance === 'yes'
+                    ? `We are so happy that you will be celebrating with us, ${submittedData.fullName}.`
+                    : `We will miss you, ${submittedData.fullName}. Thank you for your kind reply.`
                 }}
               </p>
               <div class="success-summary">

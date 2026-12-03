@@ -1,13 +1,14 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import { Collapse } from 'bootstrap'
-import { couple, navLinks } from '../data/wedding'
+import { wedding } from '../data/wedding'
 
+const { couple, navLinks } = wedding
 const scrolled = ref(false)
 const collapseEl = ref(null)
 
-const groomInitial = couple.groom.en.charAt(0)
-const brideInitial = couple.bride.en.charAt(0)
+const groomInitial = couple.groom.english.charAt(0)
+const brideInitial = couple.bride.english.charAt(0)
 
 const updateScroll = () => {
   scrolled.value = window.scrollY > 50
@@ -32,7 +33,7 @@ onUnmounted(() => {
 <template>
   <nav class="navbar navbar-expand-lg fixed-top site-nav" :class="{ 'is-scrolled': scrolled }">
     <div class="container">
-      <a class="navbar-brand" href="#home" aria-label="SALIN and THYDA wedding invitation">
+      <a class="navbar-brand" href="#home" :aria-label="`${couple.groom.english} and ${couple.bride.english} wedding invitation`">
         <span class="brand-letter">{{ groomInitial }}</span>
         <span class="brand-heart">❤</span>
         <span class="brand-letter">{{ brideInitial }}</span>

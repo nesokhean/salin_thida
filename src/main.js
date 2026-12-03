@@ -22,12 +22,14 @@ const app = createApp(App)
 
 app.directive('reveal', {
   mounted(el, binding) {
+    const variant = binding.value?.variant || binding.arg || 'fade-up'
+
     if (prefersReducedMotion) {
       el.classList.add('is-visible')
       return
     }
 
-    el.classList.add('reveal')
+    el.classList.add('reveal', `reveal--${variant}`)
     const delay = binding.value?.delay ?? 0
     if (delay) el.style.setProperty('--reveal-delay', `${delay}ms`)
     revealObserver.observe(el)

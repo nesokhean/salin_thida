@@ -1,6 +1,10 @@
 <script setup>
+import { computed } from 'vue'
 import SectionHeading from './SectionHeading.vue'
-import { location } from '../data/wedding'
+import { wedding } from '../data/wedding'
+
+const { location } = wedding
+const mapsHref = computed(() => location.mapsUrl?.trim() || location.mapsLink)
 </script>
 
 <template>
@@ -8,13 +12,13 @@ import { location } from '../data/wedding'
     <div class="container">
       <SectionHeading
         eyebrow="Find Us"
-        title="Wedding Location"
-        title-kh="ទីតាំងមង្គលការ"
+        title="WEDDING LOCATION"
+        title-kh="ទីតាំងពិធីមង្គលការ"
         description="We would be honoured to welcome you. Here is where our celebration will take place."
       />
 
       <div class="location-grid">
-        <div class="map-wrap" v-reveal>
+        <div class="map-wrap" v-reveal:zoom-in>
           <iframe
             :src="location.mapEmbed"
             title="Map showing the wedding venue"
@@ -28,8 +32,8 @@ import { location } from '../data/wedding'
         <div class="location-details" v-reveal="{ delay: 120 }">
           <p class="location-kicker">The Celebration</p>
           <h3 class="location-title">{{ location.venue }}</h3>
-          <p class="location-address khmer">{{ location.nameKh }}</p>
-          <p class="location-address-en">{{ location.nameEn }}</p>
+          <p class="location-address khmer">{{ location.khmer }}</p>
+          <p class="location-address-en">{{ location.english }}</p>
 
           <ul class="info-list">
             <li class="info-item">
@@ -51,13 +55,19 @@ import { location } from '../data/wedding'
               <span class="info-icon"><i class="bi bi-pin-map"></i></span>
               <div>
                 <strong>Address <span class="label-kh khmer">អាសយដ្ឋាន</span></strong>
-                <p class="khmer">{{ location.nameKh }}</p>
+                <p class="khmer">{{ location.khmer }}</p>
               </div>
             </li>
           </ul>
 
-          <a class="btn btn-outline-gold" :href="location.mapsLink" target="_blank" rel="noopener noreferrer">
-            View on Google Maps <i class="bi bi-box-arrow-up-right"></i>
+          <a
+            v-if="mapsHref"
+            class="btn btn-outline-gold"
+            :href="mapsHref"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            VIEW ON GOOGLE MAPS <i class="bi bi-box-arrow-up-right"></i>
           </a>
         </div>
       </div>

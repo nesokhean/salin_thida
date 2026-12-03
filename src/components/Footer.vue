@@ -1,5 +1,7 @@
 <script setup>
-import { couple, navLinks, wedding } from '../data/wedding'
+import { wedding } from '../data/wedding'
+
+const { couple, navLinks, hero } = wedding
 </script>
 
 <template>
@@ -7,8 +9,8 @@ import { couple, navLinks, wedding } from '../data/wedding'
     <div class="footer-pattern" aria-hidden="true"></div>
     <div class="container position-relative text-center">
       <p class="footer-monogram">{{ couple.monogram }}</p>
-      <p class="footer-names">{{ couple.groom.en }} &amp; {{ couple.bride.en }}</p>
-      <p class="footer-date">{{ wedding.hero.dateDisplay }}</p>
+      <p class="footer-names">{{ couple.groom.english }} &amp; {{ couple.bride.english }}</p>
+      <p class="footer-date">{{ hero.dateDisplay }}</p>
       <p class="footer-blessing khmer">សូមអរគុណចំពោះក្តីស្រឡាញ់ និងការគាំទ្ររបស់លោកអ្នក</p>
 
       <div class="footer-ornament" aria-hidden="true">
@@ -20,7 +22,7 @@ import { couple, navLinks, wedding } from '../data/wedding'
       </nav>
 
       <div class="footer-copy">
-        <span>&copy; {{ new Date().getFullYear() }} {{ couple.groom.en }} &amp; {{ couple.bride.en }}.</span>
+        <span>&copy; {{ new Date().getFullYear() }} {{ couple.groom.english }} &amp; {{ couple.bride.english }}.</span>
         <span class="footer-heart">Made with <i class="bi bi-heart-fill"></i> in Cambodia</span>
       </div>
     </div>

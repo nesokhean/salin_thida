@@ -1,18 +1,22 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { weddingMusic } from '../data/wedding'
+import { wedding } from '../data/wedding'
 
-const embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(weddingMusic.playlistUrl)}&color=%23a8844c&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false`
+const music = wedding.music
+const embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(music.playlistUrl)}&color=%23a8844c&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false`
 
 const iframeRef = ref(null)
 const isPlaying = ref(false)
 const isReady = ref(false)
 const notice = ref('')
+const showIntro = ref(true)
 
 let widget = null
 let noticeTimer = null
 let readyTimer = null
 let pendingPlay = false
+let userPaused = false
+let interactionAttached = false
 
 const showNotice = (message) => {
   notice.value = message
@@ -44,22 +48,65 @@ const loadSoundCloudApi = () => {
   })
 }
 
+const closeIntro = () => {
+  showIntro.value = false
+  document.body.classList.remove('intro-open')
+}
+
+const startMusic = () => {
+  if (!widget || !isReady.value || userPaused) return
+  clearTimeout(noticeTimer)
+  notice.value = ''
+  widget.play()
+}
+
+const markReady = () => {
+  clearTimeout(readyTimer)
+  isReady.value = true
+
+  if (pendingPlay) {
+    pendingPlay = false
+    startMusic()
+    return
+  }
+
+  startMusic()
+}
+
+function removeInteractionListeners() {
+  document.removeEventListener('pointerdown', onFirstInteraction)
+  document.removeEventListener('keydown', onFirstInteraction)
+  interactionAttached = false
+}
+
+function onFirstInteraction() {
+  if (userPaused || isPlaying.value) return
+  closeIntro()
+
+  if (!isReady.value) {
+    pendingPlay = true
+    userPaused = false
+    removeInteractionListeners()
+    return
+  }
+
+  startMusic()
+  removeInteractionListeners()
+}
+
+const attachInteractionFallback = () => {
+  if (interactionAttached) return
+  interactionAttached = true
+  document.addEventListener('pointerdown', onFirstInteraction)
+  document.addEventListener('keydown', onFirstInteraction)
+}
+
 const initWidget = async () => {
   try {
     const SC = await loadSoundCloudApi()
     if (!iframeRef.value) return
 
     widget = SC.Widget(iframeRef.value)
-    const markReady = () => {
-      clearTimeout(readyTimer)
-      isReady.value = true
-      if (pendingPlay) {
-        pendingPlay = false
-        clearTimeout(noticeTimer)
-        notice.value = ''
-        widget.play()
-      }
-    }
 
     widget.bind(SC.Widget.Events.READY, () => {
       markReady()
@@ -69,6 +116,8 @@ const initWidget = async () => {
     })
     widget.bind(SC.Widget.Events.PLAY, () => {
       isPlaying.value = true
+      closeIntro()
+      removeInteractionListeners()
     })
     widget.bind(SC.Widget.Events.PAUSE, () => {
       isPlaying.value = false
@@ -79,7 +128,19 @@ const initWidget = async () => {
 
     readyTimer = setTimeout(markReady, 3500)
   } catch {
-    showNotice('SoundCloud music could not be loaded. Please try again later.')
+    closeIntro()
+    showNotice('Music could not be loaded. Please try again later.')
+  }
+}
+
+const enterWithMusic = () => {
+  userPaused = false
+  pendingPlay = true
+  closeIntro()
+
+  if (isReady.value && widget) {
+    pendingPlay = false
+    startMusic()
   }
 }
 
@@ -91,36 +152,70 @@ const toggleMusic = () => {
 
   if (!isReady.value) {
     pendingPlay = true
+    userPaused = false
     showNotice('Music is loading — it will start in a moment.')
     return
   }
 
   if (isPlaying.value) {
+    userPaused = true
     widget.pause()
   } else {
-    widget.play()
+    userPaused = false
+    startMusic()
+    removeInteractionListeners()
   }
 }
 
 onMounted(() => {
+  document.body.classList.add('intro-open')
   initWidget()
+  attachInteractionFallback()
 })
 
 onUnmounted(() => {
   clearTimeout(noticeTimer)
   clearTimeout(readyTimer)
+  removeInteractionListeners()
+  document.body.classList.remove('intro-open')
   pendingPlay = false
   widget = null
 })
 </script>
 
 <template>
+  <Transition name="intro-fade">
+    <div
+      v-if="showIntro"
+      class="intro-screen"
+      role="button"
+      tabindex="0"
+      aria-label="Open the wedding invitation and play music"
+      @click="enterWithMusic"
+      @keydown.enter.prevent="enterWithMusic"
+      @keydown.space.prevent="enterWithMusic"
+    >
+      <div class="intro-content">
+        <span class="intro-kicker">The Wedding Of</span>
+        <p class="intro-names khmer-display">
+          {{ wedding.couple.groom.kh }} <span class="heart">❤</span> {{ wedding.couple.bride.kh }}
+        </p>
+        <p class="intro-sub khmer">សូមចុចដើម្បីបើកធៀបអញ្ជើញ</p>
+        <span class="intro-open">
+          <i class="bi bi-music-note-beamed" aria-hidden="true"></i>
+          Open Invitation
+        </span>
+        <p class="intro-song khmer">♪ {{ music.title }}</p>
+      </div>
+    </div>
+  </Transition>
+
   <div class="music-player">
     <iframe
       ref="iframeRef"
       class="music-embed"
       :src="embedSrc"
-      title="Pleng Ka wedding playlist"
+      :title="`${music.title} wedding song`"
       allow="autoplay; encrypted-media"
       tabindex="-1"
       aria-hidden="true"
@@ -130,19 +225,21 @@ onUnmounted(() => {
       <div v-if="notice" class="music-notice" role="status">{{ notice }}</div>
     </Transition>
 
+    <span class="music-label" :class="{ 'is-playing': isPlaying }">
+      <i class="bi bi-soundwave" aria-hidden="true"></i>
+      {{ music.title }}
+    </span>
+
     <button
       class="music-btn"
       :class="{ 'is-playing': isPlaying }"
       type="button"
-      :aria-label="isPlaying ? 'Pause wedding music' : `Play ${weddingMusic.title}`"
+      :aria-label="isPlaying ? 'Pause wedding music' : `Play ${music.title}`"
       :aria-pressed="isPlaying"
-      :title="isPlaying ? 'Pause music' : `Play ${weddingMusic.title}`"
+      :title="isPlaying ? 'Pause music' : `Play ${music.title}`"
       @click="toggleMusic"
     >
-      <span v-if="isPlaying" class="music-bars" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </span>
-      <i v-else class="bi bi-music-note-beamed" aria-hidden="true"></i>
+      <i class="bi bi-music-note-beamed" aria-hidden="true"></i>
     </button>
   </div>
 </template>

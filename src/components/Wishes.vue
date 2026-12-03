@@ -1,9 +1,9 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import SectionHeading from './SectionHeading.vue'
-import { sampleWishes } from '../data/wedding'
+import { wedding } from '../data/wedding'
 
-const wishes = ref([...sampleWishes])
+const wishes = ref([...wedding.wishes])
 const latestWishId = ref(null)
 
 const form = reactive({
@@ -42,18 +42,18 @@ const addWish = () => {
     <div class="container">
       <SectionHeading
         eyebrow="With Love"
-        title="Guest Wishes"
-        title-kh="ពាក្យជូនពរពីភ្ញៀវកិត្តិយស"
+        title="WISHES FROM OUR GUESTS"
+        title-kh="ពាក្យជូនពរ"
         description="Leave a little note of love and blessings for our new journey together."
       />
 
-      <div v-if="wishes.length" class="wishes-grid">
+      <div v-if="wishes.length" class="wishes-grid" aria-live="polite">
         <article
           v-for="wish in wishes"
           :key="wish.id"
           class="wish-card"
           :class="{ 'wish-card--new': wish.id === latestWishId }"
-          v-reveal
+          v-reveal:zoom-in
         >
           <i class="bi bi-quote wish-quote"></i>
           <p class="wish-message khmer">{{ wish.message }}</p>

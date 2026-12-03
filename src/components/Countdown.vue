@@ -9,10 +9,10 @@ let timer = null
 const pad = (value) => String(value).padStart(2, '0')
 
 const units = computed(() => [
-  { value: pad(remaining.days), label: 'Days', kh: 'ថ្ងៃ' },
-  { value: pad(remaining.hours), label: 'Hours', kh: 'ម៉ោង' },
-  { value: pad(remaining.minutes), label: 'Minutes', kh: 'នាទី' },
-  { value: pad(remaining.seconds), label: 'Seconds', kh: 'វិនាទី' },
+  { value: pad(remaining.days), label: 'DAYS', kh: 'ថ្ងៃ' },
+  { value: pad(remaining.hours), label: 'HOURS', kh: 'ម៉ោង' },
+  { value: pad(remaining.minutes), label: 'MINUTES', kh: 'នាទី' },
+  { value: pad(remaining.seconds), label: 'SECONDS', kh: 'វិនាទី' },
 ])
 
 const tick = () => {
@@ -42,7 +42,7 @@ onUnmounted(() => clearInterval(timer))
   <section id="countdown" class="section countdown-section">
     <div class="countdown-glow" aria-hidden="true"></div>
     <div class="container position-relative">
-      <div class="text-center mb-5" v-reveal>
+      <div class="text-center mb-5" v-reveal:fade-in>
         <p class="countdown-eyebrow">
           <span></span>Counting Down To Forever<span></span>
         </p>
@@ -52,8 +52,13 @@ onUnmounted(() => clearInterval(timer))
         <p class="countdown-date-kh khmer">{{ wedding.hero.dateKh }}</p>
       </div>
 
-      <div v-if="!finished" class="countdown-grid" aria-live="polite">
-        <div v-for="(unit, index) in units" :key="unit.label" class="countdown-card" v-reveal="{ delay: index * 80 }">
+      <div v-if="!finished" class="countdown-grid">
+        <div
+          v-for="(unit, index) in units"
+          :key="unit.label"
+          class="countdown-card"
+          v-reveal:zoom-in="{ delay: index * 80 }"
+        >
           <div class="countdown-value">{{ unit.value }}</div>
           <div class="countdown-label">{{ unit.label }}</div>
           <div class="countdown-label-kh khmer">{{ unit.kh }}</div>

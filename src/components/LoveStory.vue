@@ -1,6 +1,8 @@
 <script setup>
 import SectionHeading from './SectionHeading.vue'
-import { couple, loveStory } from '../data/wedding'
+import { wedding } from '../data/wedding'
+
+const { couple, story } = wedding
 </script>
 
 <template>
@@ -8,18 +10,18 @@ import { couple, loveStory } from '../data/wedding'
     <div class="container">
       <SectionHeading
         eyebrow="Our Journey"
-        title="Our Love Story"
+        title="OUR LOVE STORY"
         title-kh="រឿងរ៉ាវស្នេហារបស់ពួកយើង"
         description="Every great love story is beautiful in its own way. Here is a little of ours — written in laughter, patience and a thousand ordinary days."
       />
 
       <div class="timeline">
         <article
-          v-for="(item, index) in loveStory"
-          :key="item.year"
+          v-for="(item, index) in story"
+          :key="`${item.year}-${item.title}`"
           class="timeline-item"
           :class="{ 'timeline-item--right': index % 2 === 1 }"
-          v-reveal="{ delay: index * 90 }"
+          v-reveal="{ delay: index * 90, variant: index % 2 === 0 ? 'slide-left' : 'slide-right' }"
         >
           <div class="timeline-content">
             <span class="timeline-year">{{ item.year }}</span>
@@ -31,8 +33,8 @@ import { couple, loveStory } from '../data/wedding'
         </article>
       </div>
 
-      <p class="timeline-signature" v-reveal>
-        {{ couple.groom.en }} &amp; {{ couple.bride.en }}
+      <p class="timeline-signature" v-reveal:fade-in>
+        {{ couple.groom.english }} &amp; {{ couple.bride.english }}
       </p>
     </div>
   </section>
