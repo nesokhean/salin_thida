@@ -18,6 +18,8 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
 )
 
+document.body.classList.add('invitation-locked', 'intro-active')
+
 const app = createApp(App)
 
 app.directive('reveal', {

@@ -1,4 +1,5 @@
 <script setup>
+import KhmerOrnament from './KhmerOrnament.vue'
 import { wedding } from '../data/wedding'
 
 const { couple, navLinks, hero } = wedding
@@ -13,9 +14,7 @@ const { couple, navLinks, hero } = wedding
       <p class="footer-date">{{ hero.dateDisplay }}</p>
       <p class="footer-blessing khmer">សូមអរគុណចំពោះក្តីស្រឡាញ់ និងការគាំទ្ររបស់លោកអ្នក</p>
 
-      <div class="footer-ornament" aria-hidden="true">
-        <span></span><i class="bi bi-flower1"></i><span></span>
-      </div>
+      <KhmerOrnament class="footer-ornament" light />
 
       <nav class="footer-nav" aria-label="Footer navigation">
         <a v-for="link in navLinks" :key="link.href" :href="link.href">{{ link.label }}</a>

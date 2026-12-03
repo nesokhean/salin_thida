@@ -1,4 +1,6 @@
 <script setup>
+import KhmerOrnament from './KhmerOrnament.vue'
+import LotusDecoration from './LotusDecoration.vue'
 import { wedding } from '../data/wedding'
 
 const { couple, location, invitation } = wedding
@@ -7,6 +9,9 @@ const { couple, location, invitation } = wedding
 <template>
   <section id="invitation" class="section invitation-section">
     <div class="invitation-pattern" aria-hidden="true"></div>
+    <LotusDecoration tone="light" class="invitation-lotus invitation-lotus--left" />
+    <LotusDecoration tone="light" class="invitation-lotus invitation-lotus--right" />
+
     <div class="container position-relative">
       <div class="invitation-card" v-reveal:zoom-in>
         <span class="invitation-corner invitation-corner--tl" aria-hidden="true"></span>
@@ -16,6 +21,7 @@ const { couple, location, invitation } = wedding
 
         <p class="invitation-eyebrow">Together With Our Families</p>
         <h2 class="invitation-title khmer-display">{{ invitation.headingKh }}</h2>
+        <KhmerOrnament class="invitation-ornament" />
 
         <p class="invitation-text khmer">{{ invitation.introKh }}</p>
 

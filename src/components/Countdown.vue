@@ -1,5 +1,9 @@
 <script setup>
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
+import FlowerPetals from './FlowerPetals.vue'
+import GoldDivider from './GoldDivider.vue'
+import GoldenParticles from './GoldenParticles.vue'
+import LotusDecoration from './LotusDecoration.vue'
 import { wedding } from '../data/wedding'
 
 const remaining = reactive({ days: 0, hours: 0, minutes: 0, seconds: 0 })
@@ -39,8 +43,13 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <section id="countdown" class="section countdown-section">
+  <section id="countdown" class="section countdown-section countdown-section--premium">
     <div class="countdown-glow" aria-hidden="true"></div>
+    <FlowerPetals :count="10" variant="dark" />
+    <GoldenParticles :count="26" variant="dark" />
+    <LotusDecoration tone="light" class="countdown-lotus countdown-lotus--left" />
+    <LotusDecoration tone="light" class="countdown-lotus countdown-lotus--right" />
+
     <div class="container position-relative">
       <div class="text-center mb-5" v-reveal:fade-in>
         <p class="countdown-eyebrow">
@@ -48,8 +57,13 @@ onUnmounted(() => clearInterval(timer))
         </p>
         <h2 class="countdown-title">Until We Say “I Do”</h2>
         <p class="khmer countdown-subtitle">រាប់ថយក្រោយរង់ចាំថ្ងៃសំណព្វរបស់ពួកយើង</p>
-        <p class="countdown-date">{{ wedding.hero.dateEn }}</p>
-        <p class="countdown-date-kh khmer">{{ wedding.hero.dateKh }}</p>
+
+        <div class="countdown-date-plaque">
+          <span class="countdown-date-label">Save the Date</span>
+          <p class="countdown-date">{{ wedding.hero.dateEn }}</p>
+          <p class="countdown-date-kh khmer">{{ wedding.hero.dateKh }}</p>
+          <GoldDivider light class="countdown-divider" />
+        </div>
       </div>
 
       <div v-if="!finished" class="countdown-grid">

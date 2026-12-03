@@ -1,10 +1,26 @@
-import heroImage from '../assets/images/couple-3.jpg'
-import couple1 from '../assets/images/couple-1.jpg'
-import couple2 from '../assets/images/couple-2.jpg'
-import couple3 from '../assets/images/couple-3.jpg'
-import couple4 from '../assets/images/couple-4.jpg'
-import couple5 from '../assets/images/couple-5.jpg'
-import couple6 from '../assets/images/couple-6.jpg'
+import photo01 from '../assets/images/couple-01.jpeg'
+import photo02 from '../assets/images/couple-02.jpeg'
+import photo03 from '../assets/images/couple-03.jpeg'
+import photo04 from '../assets/images/couple-04.jpeg'
+import photo05 from '../assets/images/couple-05.jpeg'
+import photo06 from '../assets/images/couple-06.jpeg'
+import photo07 from '../assets/images/couple-07.jpeg'
+import photo08 from '../assets/images/couple-08.jpeg'
+import photo09 from '../assets/images/couple-09.jpeg'
+import photo10 from '../assets/images/couple-10.jpeg'
+import photo11 from '../assets/images/couple-11.jpeg'
+import photo12 from '../assets/images/couple-12.jpeg'
+import photo13 from '../assets/images/couple-13.jpeg'
+import photo14 from '../assets/images/couple-14.jpeg'
+import photo15 from '../assets/images/couple-15.jpeg'
+import photo16 from '../assets/images/couple-16.jpeg'
+import photo17 from '../assets/images/couple-17.jpeg'
+import photo18 from '../assets/images/couple-18.jpeg'
+import photo19 from '../assets/images/couple-19.jpeg'
+import photo20 from '../assets/images/couple-20.jpeg'
+import photo21 from '../assets/images/couple-21.jpeg'
+
+const heroImage = photo01
 
 const weddingDate = '2027-01-17'
 
@@ -65,19 +81,61 @@ export const loveStory = [
   },
 ]
 
-export const galleryPhotos = [
-  {
-    src: couple1,
-    alt: 'A tender moment between Salin and Thyda',
-    caption: 'Our quiet moments',
-    featured: true,
-  },
-  { src: couple2, alt: 'Salin and Thyda together in a romantic portrait', caption: 'Together, always' },
-  { src: couple3, alt: 'Salin and Thyda sharing a quiet glance', caption: 'Quietly in love' },
-  { src: couple4, alt: 'Portrait of the bride, Thyda', caption: 'The bride' },
-  { src: couple5, alt: 'Romantic portrait of Salin and Thyda', caption: 'Our favourite place' },
-  { src: couple6, alt: 'Salin and Thyda holding each other close', caption: 'Holding on to forever' },
+const galleryCaptions = [
+  'Our forever begins',
+  'A quiet glance',
+  'Together, always',
+  'In your eyes',
+  'The way you smile',
+  'Our favourite place',
+  'Holding on to forever',
+  'Just the two of us',
+  'Love in every frame',
+  'A moment to remember',
+  'With all my heart',
+  'You and me',
+  'Counting our blessings',
+  'A love like ours',
+  'Wherever you are',
+  'My favourite person',
+  'Our beautiful story',
+  'Always and forever',
+  'Two hearts, one journey',
+  'The best is yet to come',
+  'Home is with you',
 ]
+
+export const galleryPhotos = [
+  photo01,
+  photo02,
+  photo03,
+  photo04,
+  photo05,
+  photo06,
+  photo07,
+  photo08,
+  photo09,
+  photo10,
+  photo11,
+  photo12,
+  photo13,
+  photo14,
+  photo15,
+  photo16,
+  photo17,
+  photo18,
+  photo19,
+  photo20,
+  photo21,
+].map((src, index) => ({
+  src,
+  alt:
+    index === 0
+      ? 'Salin and Thyda in a romantic pre-wedding portrait'
+      : `Salin and Thyda pre-wedding portrait ${index + 1}`,
+  caption: galleryCaptions[index],
+  featured: index === 0,
+}))
 
 export const weddingEvents = [
   {
@@ -111,23 +169,38 @@ export const weddingEvents = [
     description: 'ការហែជំនូនដ៏រីករាយ និងពោរពេញទៅដោយស្នាមញញឹមពីក្រុមគ្រួសារ។',
   },
   {
-    icon: 'bi-heart',
-    title: 'ពិធីមង្គលការ',
-    titleEn: 'Wedding Ceremony',
+    icon: 'bi-scissors',
+    title: 'ពិធីកាត់សក់',
+    titleEn: 'Hair Cutting Ceremony',
     date: '18 January 2027',
-    time: '05:00 PM',
+    time: '09:30 AM to 10:30 AM',
     day: '18',
     dayKh: '១៨',
     month: 'January',
     monthKh: 'មករា',
     year: '2027',
     yearKh: '២០២៧',
-    timeKh: 'ម៉ោង ៥:០០ ល្ងាច',
-    description: 'ពិធីកាត់សក់ បង្វេចខ្សែដៃ និងពិធីដ៏ពិសិដ្ឋនៃជីវិតគូស្វាមីភរិយា។',
+    timeKh: 'ម៉ោង ០៩:៣០ ព្រឹក ដល់ ម៉ោង ១០:៣០ ព្រឹក',
+    description: 'ពិធីកាត់សក់ជាទំនៀមទម្លាប់ខ្មែរ តំណាងឱ្យការចាប់ផ្តើមជីវិតថ្មីរបស់គូស្វាមីភរិយា។',
+  },
+  {
+    icon: 'bi-heart',
+    title: 'ពិធីសំពះផ្ទឹម',
+    titleEn: 'Blessing & Union Ceremony',
+    date: '18 January 2027',
+    time: '10:30 AM to 11:30 AM',
+    day: '18',
+    dayKh: '១៨',
+    month: 'January',
+    monthKh: 'មករា',
+    year: '2027',
+    yearKh: '២០២៧',
+    timeKh: 'ម៉ោង ១០:៣០ ព្រឹក ដល់ ម៉ោង ១១:៣០ ព្រឹក',
+    description: 'ពិធីសំពះផ្ទឹម បង្វេចខ្សែដៃ និងការជូនពរដ៏ពិសិដ្ឋពីម្តាយឪពុក និងញាតិមិត្ត។',
   },
   {
     icon: 'bi-stars',
-    title: 'ពិធីជប់លៀង',
+    title: 'ពិធីទទួលភ្ញៀវ',
     titleEn: 'Wedding Reception',
     date: '18 January 2027',
     time: '06:00 PM',

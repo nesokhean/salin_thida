@@ -1,4 +1,5 @@
 <script setup>
+import LotusDecoration from './LotusDecoration.vue'
 import SectionHeading from './SectionHeading.vue'
 import { wedding } from '../data/wedding'
 
@@ -6,8 +7,11 @@ const { events, location } = wedding
 </script>
 
 <template>
-  <section id="events" class="section section--ivory">
-    <div class="container">
+  <section id="events" class="section section--ivory events-section">
+    <LotusDecoration class="events-lotus events-lotus--left" />
+    <LotusDecoration class="events-lotus events-lotus--right" />
+
+    <div class="container position-relative">
       <SectionHeading
         eyebrow="Celebrations"
         title="WEDDING EVENTS"

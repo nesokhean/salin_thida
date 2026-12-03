@@ -1,5 +1,11 @@
 <script setup>
 import { wedding } from '../data/wedding'
+import AngkorSilhouette from './AngkorSilhouette.vue'
+import FlowerPetals from './FlowerPetals.vue'
+import GoldDivider from './GoldDivider.vue'
+import GoldenParticles from './GoldenParticles.vue'
+import LotusDecoration from './LotusDecoration.vue'
+import WeddingBorder from './WeddingBorder.vue'
 
 const { couple, hero } = wedding
 </script>
@@ -9,10 +15,16 @@ const { couple, hero } = wedding
     <img class="hero-image" :src="hero.image" alt="" aria-hidden="true" fetchpriority="high" />
     <div class="hero-overlay"></div>
     <div class="hero-pattern"></div>
-    <div class="hero-frame d-none d-sm-block" aria-hidden="true"></div>
+    <AngkorSilhouette class="hero-angkor" />
+    <WeddingBorder tone="light" class="hero-wedding-border d-none d-sm-block" />
+    <GoldenParticles :count="26" />
+    <FlowerPetals :count="14" variant="hero" />
+    <LotusDecoration class="hero-lotus hero-lotus--left" />
+    <LotusDecoration class="hero-lotus hero-lotus--right" />
 
     <div class="container hero-inner">
-      <p class="hero-eyebrow" v-reveal:fade-in>{{ hero.eyebrow }}</p>
+      <p class="hero-khmer-kicker khmer-display" v-reveal:fade-in>អាពាហ៍ពិពាហ៍</p>
+      <p class="hero-eyebrow" v-reveal:fade-in>OUR WEDDING DAY</p>
 
       <h1 class="hero-names" v-reveal:fade-in="{ delay: 120 }">
         <span class="name-en">{{ couple.groom.english }}</span>
@@ -24,21 +36,23 @@ const { couple, hero } = wedding
         {{ couple.groom.khmer }} <span class="heart">❤</span> {{ couple.bride.khmer }}
       </p>
 
-      <div class="hero-divider" v-reveal:zoom-in="{ delay: 230 }">
-        <span></span>
-        <i class="bi bi-flower1"></i>
-        <span></span>
-      </div>
+      <GoldDivider light class="hero-divider" v-reveal:zoom-in="{ delay: 230 }" />
 
-      <p class="hero-date" v-reveal:zoom-in="{ delay: 290 }">{{ hero.dateDisplay }}</p>
-      <p class="hero-date-kh khmer" v-reveal:fade-in="{ delay: 320 }">{{ hero.dateKh }}</p>
+      <div class="hero-date-plaque" v-reveal:zoom-in="{ delay: 290 }">
+        <span class="hero-date-label">Save the Date</span>
+        <p class="hero-date">{{ hero.dateDisplay }}</p>
+        <p class="hero-date-kh khmer">{{ hero.dateKh }}</p>
+      </div>
 
       <div class="hero-invite khmer" v-reveal:fade-in="{ delay: 350 }">
         <span v-for="line in hero.invitationLinesKh" :key="line">{{ line }}</span>
       </div>
 
       <a class="btn btn-gold hero-btn" href="#story" v-reveal:fade-in="{ delay: 410 }">
-        DISCOVER OUR STORY
+        <span class="hero-btn-text">
+          <span class="khmer">ស្វែងយល់រឿងរ៉ាវរបស់យើង</span>
+          <span class="hero-btn-en">Discover Our Story</span>
+        </span>
         <i class="bi bi-arrow-down"></i>
       </a>
     </div>
