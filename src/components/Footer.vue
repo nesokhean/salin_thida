@@ -22,7 +22,7 @@ const { couple, navLinks, hero } = wedding
 
       <div class="footer-copy">
         <span>&copy; {{ new Date().getFullYear() }} {{ couple.groom.english }} &amp; {{ couple.bride.english }}.</span>
-        <span class="footer-heart">Made with <i class="bi bi-heart-fill"></i> in Cambodia</span>
+        <span class="footer-heart">Made with <i class="bi bi-heart-fill"></i> in Cambodia.By Ne Sokhean</span>
       </div>
     </div>
   </footer>
