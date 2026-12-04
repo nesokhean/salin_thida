@@ -230,8 +230,8 @@ onUnmounted(() => {
 
     <div class="intro-content intro-content--premium">
       <div class="intro-emblem" aria-hidden="true">
+        <img class="intro-emblem__photo" :src="wedding.introImage" alt="" />
         <span class="intro-emblem__ring"></span>
-        <LotusDecoration tone="light" class="intro-emblem__lotus" />
       </div>
 
       <p class="intro-kicker khmer">អាពាហ៍ពិពាហ៍</p>

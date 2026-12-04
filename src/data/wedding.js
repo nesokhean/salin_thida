@@ -21,6 +21,7 @@ import photo20 from '../assets/images/couple-20.jpeg'
 import photo21 from '../assets/images/couple-21.jpeg'
 
 const heroImage = photo01
+const introImage = photo02
 
 const weddingDate = '2027-01-17'
 
@@ -242,6 +243,7 @@ export const wedding = {
   weddingDate,
   countdownTarget: `${weddingDate}T00:00:00+07:00`,
   navLinks,
+  introImage,
   hero: {
     eyebrow: 'OUR WEDDING DAY',
     image: heroImage,
