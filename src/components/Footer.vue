@@ -1,8 +1,11 @@
 <script setup>
 import KhmerOrnament from './KhmerOrnament.vue'
 import { wedding } from '../data/wedding'
+import { adminLoginPath, navigateTo } from '../router'
 
 const { couple, navLinks, hero } = wedding
+
+const openAdmin = () => navigateTo(adminLoginPath)
 </script>
 
 <template>
@@ -18,6 +21,9 @@ const { couple, navLinks, hero } = wedding
 
       <nav class="footer-nav" aria-label="Footer navigation">
         <a v-for="link in navLinks" :key="link.href" :href="link.href">{{ link.label }}</a>
+        <a href="#" class="footer-admin-link" @click.prevent="openAdmin">
+          <i class="bi bi-shield-lock"></i> Admin
+        </a>
       </nav>
 
       <div class="footer-copy">

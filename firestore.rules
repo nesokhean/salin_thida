@@ -1,0 +1,92 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Admin access is granted exclusively by the Firebase Admin SDK through
+    // the custom claim `admin: true`. Browsers and public clients cannot set
+    // custom claims, so this cannot be self-granted from the frontend.
+    function isAdmin() {
+      return isVerified() && request.auth.token.admin == true;
+    }
+
+    function isValidRsvp() {
+      let data = request.resource.data;
+
+      return data.keys().hasOnly([
+          'guestId',
+          'guestName',
+          'attendance',
+          'attendees',
+          'message',
+          'createdAt'
+        ])
+        && data.createdAt == request.time
+        && data.guestId is string
+        && data.guestId.size() <= 120
+        && data.guestName is string
+        && data.guestName.size() >= 2
+        && data.guestName.size() <= 80
+        && (data.attendance == 'yes' || data.attendance == 'no')
+        && data.attendees is int
+        && data.attendees >= 0
+        && data.attendees <= 20
+        && (data.attendance == 'no' ? data.attendees == 0 : data.attendees >= 1)
+        && data.message is string
+        && data.message.size() <= 500;
+    }
+
+    function isValidWish() {
+      let data = request.resource.data;
+
+      return data.keys().hasOnly(['name', 'message', 'createdAt'])
+        && data.createdAt == request.time
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 80
+        && data.message is string
+        && data.message.size() >= 2
+        && data.message.size() <= 500;
+    }
+
+    // Public wedding content is readable by guests. Only the approved admin
+    // may create, update or delete it.
+    match /wedding/{documentId} {
+      allow read: if documentId in ['settings', 'events', 'gallery'];
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Private guest list. Never readable by public visitors.
+    match /guests/{guestId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Public RSVP submission with validated fields. Guests cannot read the list
+    // of responses. The approved admin can read and delete entries.
+    match /rsvps/{rsvpId} {
+      allow create: if isValidRsvp();
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // Wishes are displayed publicly on the invitation. Writes are validated.
+    match /wishes/{wishId} {
+      allow read: if true;
+      allow create: if isValidWish();
+      allow update, delete: if isAdmin();
+    }
+
+    // Deny everything that is not explicitly allowed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

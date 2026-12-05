@@ -3,6 +3,10 @@ import KhmerOrnament from './KhmerOrnament.vue'
 import LotusDecoration from './LotusDecoration.vue'
 import { wedding } from '../data/wedding'
 
+defineProps({
+  guestName: { type: String, default: '' },
+})
+
 const { couple, location, invitation } = wedding
 </script>
 
@@ -22,6 +26,14 @@ const { couple, location, invitation } = wedding
         <p class="invitation-eyebrow">Together With Our Families</p>
         <h2 class="invitation-title khmer-display">{{ invitation.headingKh }}</h2>
         <KhmerOrnament class="invitation-ornament" />
+
+        <div class="guest-greeting" :class="{ 'guest-greeting--general': !guestName }">
+          <p class="guest-greeting-label khmer">សូមគោរពអញ្ជើញ</p>
+          <p v-if="guestName" class="guest-greeting-name khmer-display">{{ guestName }}</p>
+          <p class="guest-greeting-line khmer">
+            សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ
+          </p>
+        </div>
 
         <p class="invitation-text khmer">{{ invitation.introKh }}</p>
 

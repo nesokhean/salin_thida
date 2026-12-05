@@ -1,33 +1,51 @@
 <script setup>
-import Navbar from './components/Navbar.vue'
-import Hero from './components/Hero.vue'
-import CoupleIntro from './components/CoupleIntro.vue'
-import Countdown from './components/Countdown.vue'
-import LoveStory from './components/LoveStory.vue'
-import Gallery from './components/Gallery.vue'
-import InvitationCard from './components/InvitationCard.vue'
-import WeddingEvents from './components/WeddingEvents.vue'
-import Location from './components/Location.vue'
-import RSVP from './components/RSVP.vue'
-import Wishes from './components/Wishes.vue'
-import MusicPlayer from './components/MusicPlayer.vue'
-import Footer from './components/Footer.vue'
+import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
+import InvitationView from './views/InvitationView.vue'
+import AdminLogin from './views/admin/AdminLogin.vue'
+import AdminDashboard from './views/admin/AdminDashboard.vue'
+import AdminLoading from './views/admin/AdminLoading.vue'
+import {
+  adminLoginPath,
+  currentPath,
+  isAdminRoute,
+  navigateTo,
+} from './router'
+import { getAdminGuardDecision } from './router/guards'
+import { authState, initAuth } from './stores/authStore'
+
+const loginReason = ref('')
+let stopAuth = null
+
+const showAdminArea = computed(() => isAdminRoute(currentPath.value))
+const guard = computed(() => getAdminGuardDecision(currentPath.value, authState))
+
+onMounted(() => {
+  stopAuth = initAuth()
+})
+
+onBeforeUnmount(() => {
+  stopAuth?.()
+})
+
+watchEffect(() => {
+  const decision = guard.value
+
+  if (decision.redirect && decision.redirect !== currentPath.value) {
+    if (decision.redirect === adminLoginPath && decision.reason) {
+      loginReason.value = decision.reason
+    }
+    navigateTo(decision.redirect, { replace: true })
+  }
+})
 </script>
 
 <template>
-  <Navbar />
-  <main>
-    <Hero />
-    <CoupleIntro />
-    <Countdown />
-    <LoveStory />
-    <Gallery />
-    <InvitationCard />
-    <WeddingEvents />
-    <Location />
-    <RSVP />
-    <Wishes />
-  </main>
-  <MusicPlayer />
-  <Footer />
+  <AdminLoading v-if="showAdminArea && guard.area === 'loading'" />
+  <AdminLogin
+    v-else-if="showAdminArea && guard.area === 'login'"
+    :reason="loginReason || guard.reason"
+  />
+  <AdminDashboard v-else-if="showAdminArea && guard.area === 'dashboard'" />
+  <AdminLoading v-else-if="showAdminArea" />
+  <InvitationView v-else />
 </template>

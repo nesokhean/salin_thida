@@ -1,10 +1,14 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import SectionHeading from './SectionHeading.vue'
 import { wedding } from '../data/wedding'
+import { isFirebaseConfigured } from '../firebase/config'
+import { listWishes, submitWish } from '../services/wishesService'
 
 const wishes = ref([...wedding.wishes])
 const latestWishId = ref(null)
+const submitting = ref(false)
+const submitError = ref('')
 
 const form = reactive({
   name: '',
@@ -18,23 +22,63 @@ const errors = reactive({
 
 const initials = (name) => name.trim().charAt(0).toUpperCase() || '❤'
 
-const addWish = () => {
+const formatTime = (wish) => {
+  if (wish.time) return wish.time
+  if (!wish.createdAt) return 'Just now'
+
+  const date = new Date(wish.createdAt)
+  if (Number.isNaN(date.getTime())) return 'Recently'
+
+  const seconds = Math.max(0, Math.round((Date.now() - date.getTime()) / 1000))
+  if (seconds < 60) return 'Just now'
+
+  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+}
+
+const addWish = async () => {
   errors.name = form.name.trim() ? '' : 'Please share your name.'
   errors.message = form.message.trim() ? '' : 'Please write a short wish.'
   if (Object.values(errors).some(Boolean)) return
 
-  const wish = {
-    id: Date.now(),
-    name: form.name.trim(),
-    message: form.message.trim(),
-    time: 'Just now',
-  }
+  submitting.value = true
+  submitError.value = ''
 
-  wishes.value.unshift(wish)
-  latestWishId.value = wish.id
-  form.name = ''
-  form.message = ''
+  try {
+    if (isFirebaseConfigured) {
+      await submitWish({ name: form.name, message: form.message })
+      wishes.value = await listWishes()
+      latestWishId.value = wishes.value[0]?.id || null
+    } else {
+      const wish = {
+        id: Date.now(),
+        name: form.name.trim(),
+        message: form.message.trim(),
+        time: 'Just now',
+      }
+
+      wishes.value.unshift(wish)
+      latestWishId.value = wish.id
+    }
+
+    form.name = ''
+    form.message = ''
+  } catch (error) {
+    submitError.value =
+      error?.message || 'Unable to send your wish right now. Please check your connection and try again.'
+  } finally {
+    submitting.value = false
+  }
 }
+
+onMounted(async () => {
+  if (!isFirebaseConfigured) return
+
+  try {
+    wishes.value = await listWishes()
+  } catch (error) {
+    submitError.value = error?.message || 'Unable to load guest wishes right now.'
+  }
+})
 </script>
 
 <template>
@@ -61,7 +105,7 @@ const addWish = () => {
             <span class="wish-avatar">{{ initials(wish.name) }}</span>
             <div>
               <p class="wish-name">{{ wish.name }}</p>
-              <p class="wish-time">{{ wish.time }}</p>
+              <p class="wish-time">{{ formatTime(wish) }}</p>
             </div>
           </div>
         </article>
@@ -104,8 +148,12 @@ const addWish = () => {
               </div>
             </div>
             <div class="col-12 text-center">
-              <button class="btn btn-gold" type="submit">
-                Send Wish <i class="bi bi-heart"></i>
+              <p v-if="submitError" class="error-text wish-submit-error" role="alert">
+                <i class="bi bi-exclamation-circle"></i> {{ submitError }}
+              </p>
+              <button class="btn btn-gold" type="submit" :disabled="submitting">
+                <span v-if="submitting" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                <template v-else>Send Wish <i class="bi bi-heart"></i></template>
               </button>
             </div>
           </div>

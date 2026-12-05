@@ -18,7 +18,19 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
 )
 
-document.body.classList.add('invitation-locked', 'intro-active')
+const initialPath = window.location.hash.startsWith('#/')
+  ? window.location.hash.slice(1)
+  : window.location.pathname
+const isAdminPage = initialPath
+  .replace(/\/+$/, '')
+  .toLowerCase()
+  .includes('/admin')
+
+if (!isAdminPage) {
+  document.body.classList.add('invitation-locked', 'intro-active')
+} else {
+  document.body.classList.remove('invitation-locked', 'intro-active', 'invitation-opened')
+}
 
 const app = createApp(App)
 

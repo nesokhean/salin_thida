@@ -1,3 +1,4 @@
+import { reactive } from 'vue'
 import photo01 from '../assets/images/couple-01.jpeg'
 import photo02 from '../assets/images/couple-02.jpeg'
 import photo03 from '../assets/images/couple-03.jpeg'
@@ -236,7 +237,7 @@ export const location = {
 
 export const sampleWishes = []
 
-export const wedding = {
+export const wedding = reactive({
   couple,
   groom,
   bride,
@@ -292,4 +293,4 @@ export const wedding = {
     pageUrl: 'https://soundcloud.com/tholsophiti-music/dmfrsnyxseou',
   },
   hashtag: '#SalinAndThyda',
-}
+})

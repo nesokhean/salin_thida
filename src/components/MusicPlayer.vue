@@ -8,8 +8,15 @@ import GoldenParticles from './GoldenParticles.vue'
 import LotusDecoration from './LotusDecoration.vue'
 import WeddingBorder from './WeddingBorder.vue'
 
+const props = defineProps({
+  guestName: { type: String, default: '' },
+})
+
+const emit = defineEmits(['opened'])
+
 const music = wedding.music
 const embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(music.playlistUrl)}&color=%23a8844c&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false`
+const displayGuestName = () => props.guestName.trim() || 'ភ្ញៀវកិត្តិយស'
 
 const iframeRef = ref(null)
 const isPlaying = ref(false)
@@ -103,6 +110,7 @@ const openInvitation = async () => {
   if (!showIntro.value) return
 
   revealInvitation()
+  emit('opened')
   userPaused = false
   restartMusic()
   await playMusic()
@@ -232,6 +240,11 @@ onUnmounted(() => {
       <div class="intro-emblem" aria-hidden="true">
         <img class="intro-emblem__photo" :src="wedding.introImage" alt="" />
         <span class="intro-emblem__ring"></span>
+      </div>
+
+      <div class="intro-guest">
+        <p class="intro-invite-label khmer">សូមគោរពអញ្ជើញ</p>
+        <p class="intro-guest-name khmer-display">{{ displayGuestName() }}</p>
       </div>
 
       <p class="intro-kicker khmer">អាពាហ៍ពិពាហ៍</p>
