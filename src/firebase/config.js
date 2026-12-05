@@ -1,6 +1,7 @@
 import { getApps, initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
+import { getStorage } from 'firebase/storage'
 
 const env = import.meta.env
 
@@ -28,21 +29,23 @@ export const isFirebaseConfigured = requiredKeys.every((key) => Boolean(firebase
 let app = null
 let auth = null
 let db = null
+let storage = null
 
 if (isFirebaseConfigured) {
   app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig)
   auth = getAuth(app)
   db = getFirestore(app)
+  storage = getStorage(app)
 }
 
-export { app, auth, db }
+export { app, auth, db, storage }
 
 export const requireFirebase = () => {
-  if (!isFirebaseConfigured || !auth || !db) {
+  if (!isFirebaseConfigured || !auth || !db || !storage) {
     throw new Error(
       'Firebase is not configured. Add the VITE_FIREBASE_* values from .env.example to .env.local and restart Vite.',
     )
   }
 
-  return { app, auth, db }
+  return { app, auth, db, storage }
 }
