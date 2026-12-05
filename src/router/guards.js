@@ -3,6 +3,7 @@ import {
   adminLoginPath,
   isAdminDashboardRoute,
   isAdminLoginRoute,
+  isAdminRootRoute,
   isAdminRoute,
 } from './index'
 
@@ -21,10 +22,10 @@ export const getAdminGuardDecision = (path, auth) => {
     return { area: 'loading' }
   }
 
-  if (isAdminLoginRoute(path)) {
+  if (isAdminLoginRoute(path) || (isAdminRootRoute(path) && !auth.isAdmin)) {
     return auth.isAdmin
       ? { area: 'redirect', redirect: adminDashboardPath }
-      : { area: 'login' }
+      : { area: 'login', reason: auth.user ? deniedReason(auth) : undefined }
   }
 
   if (isAdminDashboardRoute(path)) {
@@ -37,9 +38,5 @@ export const getAdminGuardDecision = (path, auth) => {
         }
   }
 
-  return {
-    area: 'redirect',
-    redirect: auth.isAdmin ? adminDashboardPath : adminLoginPath,
-    reason: auth.isAdmin ? undefined : deniedReason(auth),
-  }
+  return { area: 'not-found' }
 }

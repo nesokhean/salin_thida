@@ -28,9 +28,18 @@ export const isAdminRoute = (path = currentPath.value) => {
 export const isAdminLoginRoute = (path = currentPath.value) =>
   normalizePath(path).toLowerCase() === adminLoginPath.toLowerCase()
 
+export const isAdminRootRoute = (path = currentPath.value) =>
+  normalizePath(path).toLowerCase() === adminPath.toLowerCase()
+
 export const isAdminDashboardRoute = (path = currentPath.value) => {
   const clean = normalizePath(path).toLowerCase()
   return clean === adminDashboardPath.toLowerCase() || clean === adminPath.toLowerCase()
+}
+
+export const isHomeRoute = (path = currentPath.value) => {
+  const clean = normalizePath(path).toLowerCase()
+  const home = normalizePath(homePath).toLowerCase()
+  return clean === home || clean === '/' || clean === '/index.html'
 }
 
 const withBase = (path) => {
