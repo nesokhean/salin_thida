@@ -10,6 +10,7 @@ import {
   refreshVerification,
   resendVerification,
 } from '../../stores/authStore'
+import { firebaseConfigHint } from '../../firebase/config'
 import { wedding } from '../../data/wedding'
 
 const props = defineProps({
@@ -141,10 +142,7 @@ onBeforeUnmount(() => {
           <i class="bi bi-exclamation-triangle"></i>
           <div>
             <strong>Firebase is not configured</strong>
-            <p>
-              Add your Firebase web app values to <code>.env.local</code> from
-              <code>.env.example</code>, then restart the development server.
-            </p>
+            <p>{{ firebaseConfigHint }}</p>
           </div>
         </div>
 
