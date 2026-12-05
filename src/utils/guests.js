@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue'
+import { guestInvitationPath } from '../router'
 
 const STORAGE_KEY = 'khmer-wedding-guests-v1'
 const GENERAL_RSVP_KEY = 'khmer-wedding-general-rsvp-v1'
@@ -119,13 +120,8 @@ const persist = () => {
   return true
 }
 
-const basePath = `${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/invitation`.replace(
-  /\/{2,}/g,
-  '/',
-)
-
 export const buildInvitationLink = (guest) => {
-  const url = new URL(basePath, window.location.origin)
+  const url = new URL(guestInvitationPath, window.location.origin)
   const params = new URLSearchParams()
   params.set('to', normalizeGuestName(guest?.name))
   if (guest?.id) params.set('id', String(guest.id))

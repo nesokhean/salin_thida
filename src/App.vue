@@ -9,7 +9,7 @@ import {
   adminLoginPath,
   currentPath,
   isAdminRoute,
-  isHomeRoute,
+  isGuestRoute,
   navigateTo,
 } from './router'
 import { getAdminGuardDecision } from './router/guards'
@@ -19,7 +19,7 @@ const loginReason = ref('')
 let stopAuth = null
 
 const showAdminArea = computed(() => isAdminRoute(currentPath.value))
-const showGuestArea = computed(() => isHomeRoute(currentPath.value))
+const showGuestArea = computed(() => isGuestRoute(currentPath.value))
 const guard = computed(() => getAdminGuardDecision(currentPath.value, authState))
 
 onMounted(() => {

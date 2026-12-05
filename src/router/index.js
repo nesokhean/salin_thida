@@ -3,6 +3,8 @@ import { ref } from 'vue'
 const baseNoSlash = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
 
 export const homePath = baseNoSlash || '/'
+export const guestInvitationPath =
+  `${baseNoSlash}/invitation`.replace(/\/{2,}/g, '/') || '/invitation'
 export const adminPath = `${baseNoSlash}/admin`.replace(/\/{2,}/g, '/') || '/admin'
 export const adminLoginPath = `${adminPath}/login`
 export const adminDashboardPath = `${adminPath}/dashboard`
@@ -41,6 +43,12 @@ export const isHomeRoute = (path = currentPath.value) => {
   const home = normalizePath(homePath).toLowerCase()
   return clean === home || clean === '/' || clean === '/index.html'
 }
+
+export const isGuestInvitationRoute = (path = currentPath.value) =>
+  normalizePath(path).toLowerCase() === guestInvitationPath.toLowerCase()
+
+export const isGuestRoute = (path = currentPath.value) =>
+  isHomeRoute(path) || isGuestInvitationRoute(path)
 
 const withBase = (path) => {
   if (!path || path === '/') return homePath

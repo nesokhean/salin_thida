@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 import './style.css'
 import App from './App.vue'
-import { isAdminRoute, isHomeRoute } from './router'
+import { isAdminRoute, isGuestRoute } from './router'
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -23,7 +23,7 @@ const initialPath = window.location.hash.startsWith('#/')
   ? window.location.hash.slice(1)
   : window.location.pathname
 const isAdminPage = isAdminRoute(initialPath)
-const isGuestPage = isHomeRoute(initialPath)
+const isGuestPage = isGuestRoute(initialPath)
 
 if (!isAdminPage && isGuestPage) {
   document.body.classList.add('invitation-locked', 'intro-active')
