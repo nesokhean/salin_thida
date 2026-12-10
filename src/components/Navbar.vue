@@ -54,12 +54,7 @@ onUnmounted(() => {
       <div id="mainNav" ref="collapseEl" class="collapse navbar-collapse">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li v-for="link in navLinks" :key="link.href" class="nav-item">
-            <a
-              class="nav-link"
-              :class="{ 'nav-link-cta': link.href === '#rsvp' }"
-              :href="link.href"
-              @click="closeMenu"
-            >
+            <a class="nav-link" :href="link.href" @click="closeMenu">
               {{ link.label }}
             </a>
           </li>

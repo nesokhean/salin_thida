@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
 import InvitationView from './views/InvitationView.vue'
 import NotFoundView from './views/NotFoundView.vue'
+import PresentationView from './views/PresentationView.vue'
 import AdminLogin from './views/admin/AdminLogin.vue'
 import AdminDashboard from './views/admin/AdminDashboard.vue'
 import AdminLoading from './views/admin/AdminLoading.vue'
@@ -10,6 +11,7 @@ import {
   currentPath,
   isAdminRoute,
   isGuestRoute,
+  isPresentationRoute,
   navigateTo,
 } from './router'
 import { getAdminGuardDecision } from './router/guards'
@@ -20,6 +22,7 @@ let stopAuth = null
 
 const showAdminArea = computed(() => isAdminRoute(currentPath.value))
 const showGuestArea = computed(() => isGuestRoute(currentPath.value))
+const showPresentation = computed(() => isPresentationRoute(currentPath.value))
 const guard = computed(() => getAdminGuardDecision(currentPath.value, authState))
 
 onMounted(() => {
@@ -51,6 +54,7 @@ watchEffect(() => {
   <AdminDashboard v-else-if="showAdminArea && guard.area === 'dashboard'" />
   <NotFoundView v-else-if="showAdminArea && guard.area === 'not-found'" />
   <AdminLoading v-else-if="showAdminArea" />
+  <PresentationView v-else-if="showPresentation" />
   <InvitationView v-else-if="showGuestArea" />
   <NotFoundView v-else />
 </template>

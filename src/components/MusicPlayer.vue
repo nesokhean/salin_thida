@@ -3,10 +3,10 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { wedding } from '../data/wedding'
 import AngkorSilhouette from './AngkorSilhouette.vue'
 import FlowerPetals from './FlowerPetals.vue'
-import GoldDivider from './GoldDivider.vue'
 import GoldenParticles from './GoldenParticles.vue'
-import LotusDecoration from './LotusDecoration.vue'
-import WeddingBorder from './WeddingBorder.vue'
+import KhmerCornerOrnament from './KhmerCornerOrnament.vue'
+import KhmerCtaFrame from './KhmerCtaFrame.vue'
+import KhmerDivider from './KhmerDivider.vue'
 
 const props = defineProps({
   guestName: { type: String, default: '' },
@@ -229,17 +229,59 @@ onUnmounted(() => {
   <div v-show="showIntro" class="intro-screen intro-screen--premium" aria-label="Wedding invitation opening screen">
     <img class="intro-bg" :src="wedding.hero.image" alt="" aria-hidden="true" />
     <div class="intro-bg-overlay" aria-hidden="true"></div>
-    <WeddingBorder tone="light" class="intro-border" />
     <AngkorSilhouette class="intro-angkor" />
     <GoldenParticles :count="24" variant="intro" />
     <FlowerPetals :count="16" variant="intro" />
-    <LotusDecoration tone="light" class="intro-lotus intro-lotus--left" />
-    <LotusDecoration tone="light" class="intro-lotus intro-lotus--right" />
 
     <div class="intro-content intro-content--premium">
+      <div class="intro-corner-ornaments" aria-hidden="true">
+        <KhmerCornerOrnament class="intro-corner intro-corner--tl" :size="188" />
+        <KhmerCornerOrnament class="intro-corner intro-corner--tr" :size="188" />
+        <KhmerCornerOrnament class="intro-corner intro-corner--bl" :size="188" />
+        <KhmerCornerOrnament class="intro-corner intro-corner--br" :size="188" />
+      </div>
+
       <div class="intro-emblem" aria-hidden="true">
+        <span class="intro-emblem__ornament intro-emblem__ornament--top" aria-hidden="true">
+          <svg viewBox="0 0 120 44" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <linearGradient id="ie-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5d58a"/>
+                <stop offset="50%" stop-color="#d4a84f"/>
+                <stop offset="100%" stop-color="#8f621d"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 40 C54 30 42 24 28 28 C18 31 12 26 16 20 C20 14 30 16 32 22 C34 28 28 32 24 28" stroke="url(#ie-g)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M60 40 C66 30 78 24 92 28 C102 31 108 26 104 20 C100 14 90 16 88 22 C86 28 92 32 96 28" stroke="url(#ie-g)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M60 38 C56 28 56 18 60 8 C64 18 64 28 60 38 Z" fill="url(#ie-g)" fill-opacity="0.22" stroke="url(#ie-g)" stroke-width="1.1"/>
+            <path d="M60 32 C52 26 46 18 46 10 C52 14 58 22 60 32 Z" fill="url(#ie-g)" fill-opacity="0.16" stroke="url(#ie-g)" stroke-width="0.9"/>
+            <path d="M60 32 C68 26 74 18 74 10 C68 14 62 22 60 32 Z" fill="url(#ie-g)" fill-opacity="0.16" stroke="url(#ie-g)" stroke-width="0.9"/>
+            <circle cx="60" cy="40" r="2.4" fill="url(#ie-g)"/>
+            <circle cx="18" cy="24" r="1.6" fill="url(#ie-g)" opacity="0.8"/>
+            <circle cx="102" cy="24" r="1.6" fill="url(#ie-g)" opacity="0.8"/>
+          </svg>
+        </span>
         <img class="intro-emblem__photo" :src="wedding.introImage" alt="" />
         <span class="intro-emblem__ring"></span>
+        <span class="intro-emblem__ornament intro-emblem__ornament--bottom" aria-hidden="true">
+          <svg viewBox="0 0 120 44" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <linearGradient id="ie-g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5d58a"/>
+                <stop offset="50%" stop-color="#d4a84f"/>
+                <stop offset="100%" stop-color="#8f621d"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 40 C54 30 42 24 28 28 C18 31 12 26 16 20 C20 14 30 16 32 22 C34 28 28 32 24 28" stroke="url(#ie-g2)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M60 40 C66 30 78 24 92 28 C102 31 108 26 104 20 C100 14 90 16 88 22 C86 28 92 32 96 28" stroke="url(#ie-g2)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M60 38 C56 28 56 18 60 8 C64 18 64 28 60 38 Z" fill="url(#ie-g2)" fill-opacity="0.22" stroke="url(#ie-g2)" stroke-width="1.1"/>
+            <path d="M60 32 C52 26 46 18 46 10 C52 14 58 22 60 32 Z" fill="url(#ie-g2)" fill-opacity="0.16" stroke="url(#ie-g2)" stroke-width="0.9"/>
+            <path d="M60 32 C68 26 74 18 74 10 C68 14 62 22 60 32 Z" fill="url(#ie-g2)" fill-opacity="0.16" stroke="url(#ie-g2)" stroke-width="0.9"/>
+            <circle cx="60" cy="40" r="2.4" fill="url(#ie-g2)"/>
+            <circle cx="18" cy="24" r="1.6" fill="url(#ie-g2)" opacity="0.8"/>
+            <circle cx="102" cy="24" r="1.6" fill="url(#ie-g2)" opacity="0.8"/>
+          </svg>
+        </span>
       </div>
 
       <div class="intro-guest">
@@ -254,16 +296,19 @@ onUnmounted(() => {
       </p>
       <p class="intro-en">Wedding Invitation</p>
       <p class="intro-forever">Together Forever</p>
+      <p class="intro-date">{{ wedding.hero.dateEn }} <span aria-hidden="true">·</span> {{ wedding.location.time }}</p>
 
-      <GoldDivider light class="intro-divider" />
+      <KhmerDivider light class="intro-divider" :width="440" />
 
-      <button class="intro-open" type="button" @click="openInvitation">
-        <span class="intro-open-icon" aria-hidden="true">💍</span>
-        <span class="intro-open-text">
-          <span class="intro-open-en">Open Invitation</span>
-          <span class="intro-open-kh khmer">បើកធៀបអញ្ជើញ</span>
-        </span>
-      </button>
+      <KhmerCtaFrame class="intro-cta-frame">
+        <button class="intro-open" type="button" @click="openInvitation">
+          <span class="intro-open-icon" aria-hidden="true">💍</span>
+          <span class="intro-open-text">
+            <span class="intro-open-en">Open Invitation</span>
+            <span class="intro-open-kh khmer">បើកធៀបអញ្ជើញ</span>
+          </span>
+        </button>
+      </KhmerCtaFrame>
 
       <p class="intro-song khmer">
         <i class="bi bi-music-note-beamed" aria-hidden="true"></i>
@@ -288,7 +333,7 @@ onUnmounted(() => {
     </Transition>
 
     <span class="music-label" :class="{ 'is-playing': isPlaying }">
-      <i class="bi bi-soundwave" aria-hidden="true"></i>
+      <span class="music-label__icon" aria-hidden="true">♫</span>
       {{ music.title }}
     </span>
 

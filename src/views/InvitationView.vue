@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, watchEffect } from 'vue'
+import { onBeforeUnmount, onMounted, watchEffect } from 'vue'
 import Navbar from '../components/Navbar.vue'
 import Hero from '../components/Hero.vue'
 import CoupleIntro from '../components/CoupleIntro.vue'
@@ -9,7 +9,6 @@ import Gallery from '../components/Gallery.vue'
 import InvitationCard from '../components/InvitationCard.vue'
 import WeddingEvents from '../components/WeddingEvents.vue'
 import Location from '../components/Location.vue'
-import RSVP from '../components/RSVP.vue'
 import Wishes from '../components/Wishes.vue'
 import MusicPlayer from '../components/MusicPlayer.vue'
 import Footer from '../components/Footer.vue'
@@ -25,15 +24,20 @@ const handleInvitationOpened = () => {
 }
 
 watchEffect(() => {
+  const brand = `${wedding.couple.groom.english} & ${wedding.couple.bride.english}`
   document.title = guestName.value
-    ? `${guestName.value} | ${wedding.couple.groom.khmer} ❤ ${wedding.couple.bride.khmer}`
-    : `${wedding.couple.groom.khmer} ❤ ${wedding.couple.bride.khmer} | Khmer Wedding Invitation`
+    ? `${guestName.value} | ${brand} Wedding Invitation`
+    : `${brand} | Khmer Wedding Invitation`
 })
 
 onMounted(() => {
   document.body.classList.remove('admin-page-active', 'invitation-opened')
-  document.body.classList.add('invitation-locked', 'intro-active')
+  document.body.classList.add('guest-page-active', 'invitation-locked', 'intro-active')
   loadWeddingContent({ force: true })
+})
+
+onBeforeUnmount(() => {
+  document.body.classList.remove('guest-page-active')
 })
 </script>
 
@@ -48,7 +52,6 @@ onMounted(() => {
     <InvitationCard :guest-name="guestName" />
     <WeddingEvents />
     <Location />
-    <RSVP :guest-name="guestName" :guest-id="guestId" />
     <Wishes />
   </main>
   <MusicPlayer :guest-name="guestName" @opened="handleInvitationOpened" />

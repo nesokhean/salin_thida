@@ -1,12 +1,15 @@
 <script setup>
 import KhmerOrnament from './KhmerOrnament.vue'
 import { wedding } from '../data/wedding'
+import { navigateTo, presentationPath } from '../router'
 
 const { couple } = wedding
 const brandName = `${couple.groom.english} & ${couple.bride.english}`
 const copyrightYear = 2026
 const facebookUrl = 'https://www.facebook.com/share/18q7CE76ZQ/?mibextid=wwXIfr'
 const telegramUrl = 'https://t.me/nesokhean'
+
+const goPresentation = () => navigateTo('/presentation')
 </script>
 
 <template>
@@ -49,6 +52,16 @@ const telegramUrl = 'https://t.me/nesokhean'
           >
             <i class="bi bi-telegram" aria-hidden="true"></i>
             <span>@nesokhean</span>
+          </a>
+
+          <a
+            class="footer-social-link"
+            :href="presentationPath"
+            aria-label="Open TV presentation mode"
+            @click.prevent="goPresentation"
+          >
+            <i class="bi bi-fullscreen" aria-hidden="true"></i>
+            <span>Presentation</span>
           </a>
         </div>
       </div>

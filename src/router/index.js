@@ -5,6 +5,8 @@ const baseNoSlash = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
 export const homePath = baseNoSlash || '/'
 export const guestInvitationPath =
   `${baseNoSlash}/invitation`.replace(/\/{2,}/g, '/') || '/invitation'
+export const presentationPath =
+  `${baseNoSlash}/presentation`.replace(/\/{2,}/g, '/') || '/presentation'
 export const adminPath = `${baseNoSlash}/admin`.replace(/\/{2,}/g, '/') || '/admin'
 export const adminLoginPath = `${adminPath}/login`
 export const adminDashboardPath = `${adminPath}/dashboard`
@@ -46,6 +48,9 @@ export const isHomeRoute = (path = currentPath.value) => {
 
 export const isGuestInvitationRoute = (path = currentPath.value) =>
   normalizePath(path).toLowerCase() === guestInvitationPath.toLowerCase()
+
+export const isPresentationRoute = (path = currentPath.value) =>
+  normalizePath(path).toLowerCase() === presentationPath.toLowerCase()
 
 export const isGuestRoute = (path = currentPath.value) =>
   isHomeRoute(path) || isGuestInvitationRoute(path)

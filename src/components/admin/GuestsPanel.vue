@@ -3,7 +3,9 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import GuestTable from './GuestTable.vue'
 import GuestEditModal from './GuestEditModal.vue'
 import ConfirmDialog from './ConfirmDialog.vue'
-import { guestList, statusMeta } from '../../utils/guests'
+import { guestList, getSeedGuests, statusMeta } from '../../utils/guests'
+import { buildInvitationLink } from '../../utils/guests'
+import * as XLSX from 'xlsx'
 import {
   createGuest,
   createGuestsBulk,
@@ -183,6 +185,37 @@ const importLocalGuests = async () => {
   }
 }
 
+const exportGuestsExcel = () => {
+  const source = mergedGuests.value.length ? mergedGuests.value : getSeedGuests()
+  const rows = source.map((guest, index) => ({
+    'No.': index + 1,
+    'Guest Name': guest.name || '',
+    'Phone': guest.phone || '',
+    'Status': statusMeta[guest.status]?.label || guest.status || 'Pending',
+    'Invitation Link': buildInvitationLink(guest),
+    'Guest ID': guest.id || '',
+    'Created At': guest.createdAt || '',
+    'Updated At': guest.updatedAt || '',
+  }))
+
+  const worksheet = XLSX.utils.json_to_sheet(rows)
+  worksheet['!cols'] = [
+    { wch: 6 },
+    { wch: 28 },
+    { wch: 18 },
+    { wch: 16 },
+    { wch: 72 },
+    { wch: 24 },
+    { wch: 24 },
+    { wch: 24 },
+  ]
+
+  const workbook = XLSX.utils.book_new()
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Guest List')
+  XLSX.writeFile(workbook, 'SALIN_THIDA_Guest_List.xlsx', { bookType: 'xlsx' })
+  showToast(`Exported ${rows.length} guest${rows.length === 1 ? '' : 's'} to Excel.`)
+}
+
 const openEdit = (guest) => {
   editingGuest.value = guest
   editError.value = ''
@@ -259,6 +292,11 @@ onBeforeUnmount(() => {
         <p class="dash-eyebrow">Personalized invitations</p>
         <h2>Guest records</h2>
         <p>Create unique invitation links, edit guest details and share each link securely.</p>
+      </div>
+      <div class="dash-panel-head__actions">
+        <button class="btn dash-btn dash-btn--outline" type="button" @click="exportGuestsExcel">
+          <i class="bi bi-file-earmark-excel"></i> Export Excel
+        </button>
       </div>
     </div>
 

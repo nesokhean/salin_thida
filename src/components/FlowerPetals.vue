@@ -44,21 +44,21 @@ const petals = computed(() =>
   width: var(--petal-size);
   height: calc(var(--petal-size) * 1.35);
   border-radius: 62% 12% 62% 18%;
-  background: linear-gradient(145deg, #f8e8cb, #d9a6a0);
+  background: linear-gradient(145deg, #f3e6f7, #c9abd9 55%, #9a77b5);
   opacity: 0;
   transform: rotate(var(--petal-rotate));
   animation: petal-fall var(--petal-duration) linear infinite;
   animation-delay: calc(var(--petal-delay) * -1);
-  filter: drop-shadow(0 2px 4px rgba(61, 14, 24, 0.18));
+  filter: drop-shadow(0 2px 4px rgba(60, 37, 72, 0.18));
 }
 
 .flower-petals--intro .flower-petal {
-  background: linear-gradient(145deg, #fff0c9, #d7a48f 58%, #a95f69);
+  background: linear-gradient(145deg, #fdf2cf, #d8b6e4 58%, #a077bd);
   box-shadow: 0 0 8px rgba(228, 210, 169, 0.2);
 }
 
 .flower-petals--dark .flower-petal {
-  background: linear-gradient(145deg, #f0d9af, #bb7f7f);
+  background: linear-gradient(145deg, #efe0f6, #b791cc);
 }
 
 @keyframes petal-fall {

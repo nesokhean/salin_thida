@@ -1,8 +1,8 @@
 import { computed, ref } from 'vue'
 import { guestInvitationPath } from '../router'
+import guestsSeed from '../data/guests.json'
 
 const STORAGE_KEY = 'khmer-wedding-guests-v1'
-const GENERAL_RSVP_KEY = 'khmer-wedding-general-rsvp-v1'
 const VALID_STATUSES = ['pending', 'opened', 'confirmed', 'declined']
 
 export const statusMeta = {
@@ -84,29 +84,40 @@ const sanitizeGuest = (raw) => {
   }
 }
 
+const parseGuestList = (parsed) => {
+  if (!Array.isArray(parsed)) return []
+
+  const seen = new Set()
+  return parsed
+    .map(sanitizeGuest)
+    .filter((guest) => {
+      if (!guest) return false
+
+      const key = nameKey(guest.name)
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+}
+
+const loadSeedGuests = () => parseGuestList(guestsSeed)
+
 const loadGuests = () => {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-
-    const seen = new Set()
-    return parsed
-      .map(sanitizeGuest)
-      .filter((guest) => {
-        if (!guest) return false
-
-        const key = nameKey(guest.name)
-        if (seen.has(key)) return false
-        seen.add(key)
-        return true
-      })
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      const fromStorage = parseGuestList(parsed)
+      if (fromStorage.length) return fromStorage
+    }
   } catch {
-    return []
+    // Fall back to the bundled JSON guest list.
   }
+
+  return loadSeedGuests()
 }
+
+export const getSeedGuests = () => loadSeedGuests()
 
 const guests = ref(loadGuests())
 
@@ -300,42 +311,6 @@ export const markGuestOpened = ({ id = '', name = '' } = {}) => {
   persist()
 
   return guest
-}
-
-export const saveGuestRsvp = ({ id = '', name = '', attendance, guests: attendeeCount = 0, message = '' } = {}) => {
-  const guest = findGuest({ id, name })
-  const now = new Date().toISOString()
-  const rsvp = {
-    attending: attendance === 'yes',
-    guests: attendance === 'yes' ? Math.max(1, Number(attendeeCount) || 1) : 0,
-    message: String(message ?? '').slice(0, 500),
-    submittedAt: now,
-  }
-
-  if (!guest) {
-    saveGeneralRsvp(rsvp)
-    return null
-  }
-
-  guest.rsvp = rsvp
-  guest.status = rsvp.attending ? 'confirmed' : 'declined'
-  guest.updatedAt = now
-  persist()
-
-  return guest
-}
-
-const saveGeneralRsvp = (rsvp) => {
-  try {
-    const raw = window.localStorage.getItem(GENERAL_RSVP_KEY)
-    const list = raw ? JSON.parse(raw) : []
-    const safeList = Array.isArray(list) ? list : []
-    window.localStorage.setItem(GENERAL_RSVP_KEY, JSON.stringify([rsvp, ...safeList].slice(0, 100)))
-  } catch {
-    return false
-  }
-
-  return true
 }
 
 if (typeof window !== 'undefined') {

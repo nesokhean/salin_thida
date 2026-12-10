@@ -3,7 +3,7 @@ import LotusDecoration from './LotusDecoration.vue'
 import SectionHeading from './SectionHeading.vue'
 import { wedding } from '../data/wedding'
 
-const { events, location } = wedding
+const { eventDays, location } = wedding
 </script>
 
 <template>
@@ -19,28 +19,34 @@ const { events, location } = wedding
         description="With our families beside us, we invite you to share in the traditions, blessings and joy of our wedding days."
       />
 
-      <div class="events-grid">
+      <div class="event-days">
         <article
-          v-for="(event, index) in events"
-          :key="event.titleEn"
-          class="event-card"
-          v-reveal:zoom-in="{ delay: index * 80 }"
+          v-for="(day, dayIndex) in eventDays"
+          :key="day.key"
+          class="event-day-card"
+          :class="`event-day-card--${day.key}`"
+          v-reveal="{ delay: dayIndex * 100 }"
         >
-          <span class="event-icon"><i class="bi" :class="event.icon"></i></span>
-          <h3 class="event-title khmer">{{ event.title }}</h3>
-          <p class="event-title-en">{{ event.titleEn }}</p>
+          <header class="event-day-card__head">
+            <p class="event-day-card__eyebrow">{{ day.dayLabelEn }}</p>
+            <h3 class="event-day-card__title khmer-display">{{ day.dayLabelKh }}</h3>
+          </header>
 
-          <div class="event-date">
-            <span class="event-day">{{ event.dayKh }}</span>
-            <span class="event-month-year">
-              <span class="khmer">{{ event.monthKh }} {{ event.yearKh }}</span>
-              <span class="event-date-en">{{ event.date }}</span>
-            </span>
-          </div>
-
-          <p class="event-time khmer"><i class="bi bi-clock"></i> {{ event.timeKh }}</p>
-          <p class="event-time-en">{{ event.time }}</p>
-          <p class="event-desc khmer">{{ event.description }}</p>
+          <ul class="event-timeline">
+            <li v-for="(event, index) in day.events" :key="`${day.key}-${index}-${event.time}`" class="event-timeline__item">
+              <div class="event-timeline__time">
+                <span class="event-timeline__time-main">{{ event.time }}</span>
+                <span class="event-timeline__time-kh khmer">{{ event.timeKh }}</span>
+              </div>
+              <div class="event-timeline__marker" aria-hidden="true">
+                <span class="event-timeline__icon"><i class="bi" :class="event.icon"></i></span>
+                <span class="event-timeline__line"></span>
+              </div>
+              <div class="event-timeline__body">
+                <p class="event-timeline__title khmer">{{ event.titleKh }}</p>
+              </div>
+            </li>
+          </ul>
         </article>
       </div>
 

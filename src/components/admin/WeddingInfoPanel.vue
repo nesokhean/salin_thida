@@ -10,23 +10,42 @@ const defaultSettings = () => ({
     dateDisplay: wedding.hero.dateDisplay,
     dateEn: wedding.hero.dateEn,
     dateKh: wedding.hero.dateKh,
+    lunarKh: wedding.hero.lunarKh || '',
   },
   countdownTarget: wedding.countdownTarget,
   location: {
     venue: wedding.location.venue,
+    venueEn: wedding.location.venueEn || '',
     khmer: wedding.location.khmer,
     english: wedding.location.english,
     mapsUrl: wedding.location.mapsUrl || '',
     mapsLink: wedding.location.mapsLink || '',
     mapEmbed: wedding.location.mapEmbed || '',
     dateKh: wedding.location.dateKh,
+    dateEn: wedding.location.dateEn || '',
     time: wedding.location.time,
     timeKh: wedding.location.timeKh,
   },
   invitation: {
     headingKh: wedding.invitation.headingKh,
     introKh: wedding.invitation.introKh,
+    introEn: wedding.invitation.introEn,
+    detailsEn: wedding.invitation.detailsEn,
     closingKh: wedding.invitation.closingKh,
+  },
+  parents: {
+    groom: {
+      labelKh: wedding.parents.groom.labelKh,
+      labelEn: wedding.parents.groom.labelEn,
+      father: wedding.parents.groom.father,
+      mother: wedding.parents.groom.mother,
+    },
+    bride: {
+      labelKh: wedding.parents.bride.labelKh,
+      labelEn: wedding.parents.bride.labelEn,
+      father: wedding.parents.bride.father,
+      mother: wedding.parents.bride.mother,
+    },
   },
   hashtag: wedding.hashtag,
   music: {
@@ -48,6 +67,8 @@ const applySettings = (settings) => {
   if (settings.hero) Object.assign(form.hero, settings.hero)
   if (settings.location) Object.assign(form.location, settings.location)
   if (settings.invitation) Object.assign(form.invitation, settings.invitation)
+  if (settings.parents?.groom) Object.assign(form.parents.groom, settings.parents.groom)
+  if (settings.parents?.bride) Object.assign(form.parents.bride, settings.parents.bride)
   if (settings.music) Object.assign(form.music, settings.music)
   if (settings.countdownTarget) form.countdownTarget = settings.countdownTarget
   if (settings.hashtag) form.hashtag = settings.hashtag
@@ -136,10 +157,14 @@ onMounted(load)
             <span>Date in Khmer</span>
             <input v-model="form.hero.dateKh" type="text" maxlength="120" class="khmer" />
           </label>
+          <label class="dash-field dash-field--full">
+            <span>Lunar date (Khmer)</span>
+            <input v-model="form.hero.lunarKh" type="text" maxlength="200" class="khmer" />
+          </label>
           <label class="dash-field">
             <span>Countdown target (ISO with timezone)</span>
             <input v-model="form.countdownTarget" type="text" maxlength="40" />
-            <small>Example: 2027-01-17T00:00:00+07:00</small>
+            <small>Example: 2027-01-18T16:00:00+07:00</small>
           </label>
           <label class="dash-field">
             <span>Hashtag</span>
@@ -157,9 +182,13 @@ onMounted(load)
           <span class="dash-card__icon"><i class="bi bi-geo-alt"></i></span>
         </div>
         <div class="dash-form-grid">
-          <label class="dash-field dash-field--full">
-            <span>Venue name</span>
+          <label class="dash-field">
+            <span>Venue name (Khmer)</span>
             <input v-model="form.location.venue" type="text" maxlength="150" class="khmer" />
+          </label>
+          <label class="dash-field">
+            <span>Venue name (English)</span>
+            <input v-model="form.location.venueEn" type="text" maxlength="150" />
           </label>
           <label class="dash-field dash-field--full">
             <span>Address in Khmer</span>
@@ -172,6 +201,10 @@ onMounted(load)
           <label class="dash-field">
             <span>Date note in Khmer</span>
             <input v-model="form.location.dateKh" type="text" maxlength="100" class="khmer" />
+          </label>
+          <label class="dash-field">
+            <span>Date note in English</span>
+            <input v-model="form.location.dateEn" type="text" maxlength="100" />
           </label>
           <label class="dash-field">
             <span>Time text</span>
@@ -210,9 +243,27 @@ onMounted(load)
             <textarea v-model="form.invitation.introKh" rows="5" maxlength="1500" class="khmer"></textarea>
           </label>
           <label class="dash-field dash-field--full">
+            <span>Invitation introduction in English</span>
+            <textarea v-model="form.invitation.introEn" rows="3" maxlength="1000"></textarea>
+          </label>
+          <label class="dash-field dash-field--full">
+            <span>English date and venue note</span>
+            <textarea v-model="form.invitation.detailsEn" rows="3" maxlength="1000"></textarea>
+          </label>
+          <label class="dash-field dash-field--full">
             <span>Closing message in Khmer</span>
             <textarea v-model="form.invitation.closingKh" rows="3" maxlength="800" class="khmer"></textarea>
           </label>
+        </div>
+        <div class="dash-form-grid dash-form-grid--spaced">
+          <label class="dash-field"><span>Groom's parents label (Khmer)</span><input v-model="form.parents.groom.labelKh" type="text" maxlength="120" class="khmer" /></label>
+          <label class="dash-field"><span>Groom's parents label (English)</span><input v-model="form.parents.groom.labelEn" type="text" maxlength="120" /></label>
+          <label class="dash-field"><span>Groom's father</span><input v-model="form.parents.groom.father" type="text" maxlength="120" class="khmer" /></label>
+          <label class="dash-field"><span>Groom's mother</span><input v-model="form.parents.groom.mother" type="text" maxlength="120" class="khmer" /></label>
+          <label class="dash-field"><span>Bride's parents label (Khmer)</span><input v-model="form.parents.bride.labelKh" type="text" maxlength="120" class="khmer" /></label>
+          <label class="dash-field"><span>Bride's parents label (English)</span><input v-model="form.parents.bride.labelEn" type="text" maxlength="120" /></label>
+          <label class="dash-field"><span>Bride's father</span><input v-model="form.parents.bride.father" type="text" maxlength="120" class="khmer" /></label>
+          <label class="dash-field"><span>Bride's mother</span><input v-model="form.parents.bride.mother" type="text" maxlength="120" class="khmer" /></label>
         </div>
       </section>
 

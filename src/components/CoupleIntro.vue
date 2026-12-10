@@ -25,7 +25,7 @@ const { couple, coupleIntro } = wedding
           <article class="couple-card">
             <p class="couple-role">The Groom <span class="khmer">កូនកំលោះ</span></p>
             <h3 class="couple-name khmer">{{ couple.groom.khmer }}</h3>
-            <p class="couple-name-en">{{ couple.groom.english }}</p>
+            <p class="couple-name-en">{{ couple.groom.fullNameEn || couple.groom.english }}</p>
           </article>
         </GoldFrame>
 
@@ -39,7 +39,7 @@ const { couple, coupleIntro } = wedding
           <article class="couple-card">
             <p class="couple-role">The Bride <span class="khmer">កូនក្រមុំ</span></p>
             <h3 class="couple-name khmer">{{ couple.bride.khmer }}</h3>
-            <p class="couple-name-en">{{ couple.bride.english }}</p>
+            <p class="couple-name-en">{{ couple.bride.fullNameEn || couple.bride.english }}</p>
           </article>
         </GoldFrame>
       </div>

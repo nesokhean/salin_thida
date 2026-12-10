@@ -11,7 +11,11 @@ const { couple, hero } = wedding
 </script>
 
 <template>
-  <section id="home" class="hero" aria-label="SALIN and THYDA wedding invitation">
+  <section
+    id="home"
+    class="hero"
+    :aria-label="`${couple.groom.english} and ${couple.bride.english} wedding invitation`"
+  >
     <img class="hero-image" :src="hero.image" alt="" aria-hidden="true" fetchpriority="high" />
     <div class="hero-overlay"></div>
     <div class="hero-pattern"></div>
@@ -42,6 +46,7 @@ const { couple, hero } = wedding
         <span class="hero-date-label">Save the Date</span>
         <p class="hero-date">{{ hero.dateDisplay }}</p>
         <p class="hero-date-kh khmer">{{ hero.dateKh }}</p>
+        <p v-if="hero.lunarKh" class="hero-date-lunar khmer">{{ hero.lunarKh }}</p>
       </div>
 
       <div class="hero-invite khmer" v-reveal:fade-in="{ delay: 350 }">

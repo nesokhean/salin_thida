@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onBeforeUnmount, onMounted } from 'vue'
 import { homePath, navigateTo } from '../router'
 import { wedding } from '../data/wedding'
 
@@ -12,7 +12,12 @@ onMounted(() => {
     'intro-active',
     'invitation-opened',
   )
-  document.title = `Page not found | ${wedding.couple.groom.khmer} ❤ ${wedding.couple.bride.khmer}`
+  document.body.classList.add('guest-page-active')
+  document.title = `Page not found | ${wedding.couple.groom.english} & ${wedding.couple.bride.english}`
+})
+
+onBeforeUnmount(() => {
+  document.body.classList.remove('guest-page-active')
 })
 </script>
 
@@ -27,8 +32,8 @@ onMounted(() => {
         <p class="not-found-eyebrow">404 · Page Not Found</p>
         <h1 id="not-found-title">This page is not part of the invitation.</h1>
         <p class="not-found-copy">
-          The link may be incorrect or may have moved. The wedding invitation, RSVP form and
-          guest wishes are still available from the home page.
+          The link may be incorrect or may have moved. The wedding invitation and guest wishes
+          are still available from the home page.
         </p>
 
         <a class="btn btn-gold not-found-action" :href="homePath" @click.prevent="goHome">

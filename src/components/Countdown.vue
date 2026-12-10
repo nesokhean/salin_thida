@@ -59,9 +59,11 @@ onUnmounted(() => clearInterval(timer))
         <p class="khmer countdown-subtitle">រាប់ថយក្រោយរង់ចាំថ្ងៃសំណព្វរបស់ពួកយើង</p>
 
         <div class="countdown-date-plaque">
-          <span class="countdown-date-label">Save the Date</span>
-          <p class="countdown-date">{{ wedding.hero.dateEn }}</p>
-          <p class="countdown-date-kh khmer">{{ wedding.hero.dateKh }}</p>
+          <span class="countdown-date-label">Main Reception</span>
+          <p class="countdown-date">{{ wedding.reception.dateEn }}</p>
+          <p class="countdown-date-kh khmer">{{ wedding.reception.dateKh }}</p>
+          <p class="countdown-time">{{ wedding.reception.time }} <span class="khmer">({{ wedding.reception.timeKh }})</span></p>
+          <p class="countdown-lunar khmer">{{ wedding.weddingDates.lunarKh }}</p>
           <GoldDivider light class="countdown-divider" />
         </div>
       </div>

@@ -26,6 +26,8 @@ const applySettings = (settings) => {
   assignDefined(wedding.location, settings.location)
   assignDefined(wedding.invitation, settings.invitation)
   assignDefined(wedding.music, settings.music)
+  if (settings.parents?.groom) assignDefined(wedding.parents.groom, settings.parents.groom)
+  if (settings.parents?.bride) assignDefined(wedding.parents.bride, settings.parents.bride)
 
   if (settings.countdownTarget) wedding.countdownTarget = settings.countdownTarget
   if (settings.hashtag) wedding.hashtag = settings.hashtag
