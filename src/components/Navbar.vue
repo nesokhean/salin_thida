@@ -7,9 +7,6 @@ const { couple, navLinks } = wedding
 const scrolled = ref(false)
 const collapseEl = ref(null)
 
-const groomInitial = couple.groom.english.charAt(0)
-const brideInitial = couple.bride.english.charAt(0)
-
 const updateScroll = () => {
   scrolled.value = window.scrollY > 50
 }
@@ -33,10 +30,21 @@ onUnmounted(() => {
 <template>
   <nav class="navbar navbar-expand-lg fixed-top site-nav" :class="{ 'is-scrolled': scrolled }">
     <div class="container">
-      <a class="navbar-brand" href="#home" :aria-label="`${couple.groom.english} and ${couple.bride.english} wedding invitation`">
-        <span class="brand-letter">{{ groomInitial }}</span>
-        <span class="brand-heart">❤</span>
-        <span class="brand-letter">{{ brideInitial }}</span>
+      <a class="navbar-brand brand-logo" href="#home" :aria-label="`${couple.groom.english} and ${couple.bride.english} wedding invitation`">
+        <span class="brand-logo-ornament" aria-hidden="true">
+          <svg viewBox="0 0 64 28" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 24c0-6 4-9 9-13 2.5-2 4-4.2 4-7 0-1.8-1-3.2-2.6-3.2-2 0-3.4 1.8-3.4 4 0 1.6.8 3 2.2 3.8"/>
+              <path d="M32 24c0-6-4-9-9-13-2.5-2-4-4.2-4-7 0-1.8 1-3.2 2.6-3.2 2 0 3.4 1.8 3.4 4 0 1.6-.8 3-2.2 3.8"/>
+              <path d="M32 24V10"/>
+              <path d="M24 23c-5 0-9-1.5-13-4.5M40 23c5 0 9-1.5 13-4.5"/>
+              <path d="M14 20c-2.5-.5-4.8-1.8-7-3.5M50 20c2.5-.5 4.8-1.8 7-3.5"/>
+              <path d="M20 8.5c-2-1.2-4.5-1.8-7.5-1.8M44 8.5c2-1.2 4.5-1.8 7.5-1.8"/>
+              <circle cx="32" cy="8" r="1.2" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-logo-text">មង្គលសិរី</span>
       </a>
 
       <button

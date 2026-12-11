@@ -288,15 +288,55 @@ img {
   transition: color var(--transition);
 }
 
-.brand-letter {
-  line-height: 1;
+.brand-logo {
+  gap: 0.55rem;
+  text-decoration: none;
 }
 
-.brand-heart {
-  display: inline-block;
-  color: var(--gold-soft);
-  font-size: 0.72em;
-  transform: translateY(-1px);
+.brand-logo-ornament {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 1.25rem;
+  color: #e6c97a;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  flex: 0 0 auto;
+  transition: color var(--transition), filter var(--transition);
+}
+
+.brand-logo-ornament svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-logo-text {
+  font-family: var(--font-khmer-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: #e6c97a;
+  background: linear-gradient(180deg, #f6e7a8 0%, #e6c97a 28%, #d4af37 55%, #b8892e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  white-space: nowrap;
+  padding-top: 0.12em;
+}
+
+@media (max-width: 575.98px) {
+  .brand-logo-text {
+    font-size: 1.1rem;
+  }
+
+  .brand-logo-ornament {
+    width: 1.75rem;
+    height: 1rem;
+  }
 }
 
 .site-nav .nav-link {
@@ -355,8 +395,17 @@ img {
   text-shadow: none;
 }
 
-.site-nav.is-scrolled .brand-heart {
+.site-nav.is-scrolled .brand-logo-ornament {
   color: var(--gold-deep);
+  filter: none;
+}
+
+.site-nav.is-scrolled .brand-logo-text {
+  background: linear-gradient(180deg, #ddb85a 0%, #cfa13a 40%, #a97a24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.35));
 }
 
 .site-nav.is-scrolled .nav-link {
@@ -4359,10 +4408,22 @@ body.guest-page-active .site-nav.is-scrolled {
   box-shadow: 0 14px 38px rgba(14, 2, 6, 0.32);
 }
 
-body.guest-page-active .site-nav.is-scrolled .navbar-brand,
-body.guest-page-active .site-nav.is-scrolled .brand-heart {
+body.guest-page-active .site-nav.is-scrolled .navbar-brand {
   color: var(--royal-gold-bright);
   text-shadow: none;
+}
+
+body.guest-page-active .site-nav.is-scrolled .brand-logo-ornament {
+  color: var(--royal-gold-bright);
+  filter: none;
+}
+
+body.guest-page-active .site-nav.is-scrolled .brand-logo-text {
+  background: linear-gradient(180deg, #f7e9ad 0%, #e7d19b 40%, #c49a4a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
 }
 
 body.guest-page-active .site-nav.is-scrolled .nav-link {
