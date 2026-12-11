@@ -1,7 +1,40 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|FacebookBot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|WhatsApp|Pinterest|Discordbot|Applebot|Google-InspectionTool|bingbot|vkShare|W3C_Validator).*"
+        }
+      ],
+      "destination": "/api/og?path=/"
+    },
+    {
+      "source": "/invitation",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|FacebookBot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|WhatsApp|Pinterest|Discordbot|Applebot|Google-InspectionTool|bingbot|vkShare|W3C_Validator).*"
+        }
+      ],
+      "destination": "/api/og?path=/invitation"
+    },
+    {
+      "source": "/invitation/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|FacebookBot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|WhatsApp|Pinterest|Discordbot|Applebot|Google-InspectionTool|bingbot|vkShare|W3C_Validator).*"
+        }
+      ],
+      "destination": "/api/og?path=/invitation"
+    },
+    {
+      "source": "/((?!api/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
