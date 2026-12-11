@@ -36,9 +36,10 @@ export default function handler(req) {
     ? `Dear ${guestName}, you are warmly invited to the wedding of Run Salin and Thuok Thida on January 17–18, 2027.`
     : DESCRIPTION;
   const canonicalUrl = new URL(targetPath, SITE_URL);
-  const passthrough = new URL(requestUrl.searchParams);
-  passthrough.delete('path');
-  passthrough.forEach((value, key) => canonicalUrl.searchParams.append(key, value));
+  requestUrl.searchParams.forEach((value, key) => {
+    if (key === 'path') return;
+    canonicalUrl.searchParams.append(key, value);
+  });
 
   const canonical = canonicalUrl.toString();
   const html = `<!doctype html>
